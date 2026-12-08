@@ -278,45 +278,53 @@ def render(job, idx, stem=None, theme="vivid"):
     return os.path.basename(out)
 
 def music(path, seed):
+    """Smooth lo-fi bed: warm electric-piano chords, soft bass, gentle half-time drums.
+    Tempo is half of the animation tempo so visual pulses still land on the beat."""
     sr = 44100; n = sr * DUR; tt = np.arange(n) / sr
     rng = np.random.default_rng(seed)
     out = np.zeros(n)
     def add(s, sig):
         s = int(s); L = max(0, min(len(sig), n - s))
-        if L: out[s:s + L] += sig[:L]
-    progs = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
-    bar = BEAT * 4
-    for bi in range(int(DUR / bar) + 2):
-        ch = progs[bi % 4]
-        for st in range(16):                                # 16th-note saw-ish pluck
-            st_t = bi * bar + st * BEAT / 4
-            if st_t >= DUR: break
-            m = ch[st % 3] + (12 if st % 4 == 3 else 0); f = 440 * 2 ** ((m - 69) / 12)
-            sg = np.arange(int(0.18 * sr)) / sr
-            wv = sum(np.sin(2 * np.pi * f * h * sg) / h for h in (1, 2, 3))
-            add(st_t * sr, 0.035 * wv * np.exp(-sg * 16))
-        f0 = 440 * 2 ** ((ch[0] - 24 - 69) / 12)            # driving offbeat bass
-        for q in range(4):
-            sg = np.arange(int(BEAT / 2 * sr)) / sr
-            add((bi * bar + q * BEAT + BEAT / 2) * sr, 0.16 * np.tanh(3 * np.sin(2 * np.pi * f0 * sg)) * np.exp(-sg * 5))
-    for k in np.arange(0, DUR, BEAT):                       # four-on-the-floor
-        sg = np.arange(int(0.3 * sr)) / sr
-        add(k * sr, 0.55 * np.sin(2 * np.pi * (48 + 140 * np.exp(-sg * 40)) * sg) * np.exp(-sg * 10))
-        if int(round(k / BEAT)) % 2 == 1:
-            add(k * sr, 0.18 * rng.standard_normal(7000) * np.exp(-np.arange(7000) / 1100))
-        for o in (0.5, 0.75):
-            add((k + BEAT * o) * sr, 0.04 * rng.standard_normal(1200) * np.exp(-np.arange(1200) / 150))
-    # risers before the card and CTA, impact booms on hits
-    for tgt in (T_CARD, T_CTA):
-        L = int(1.2 * sr); sg = np.arange(L) / sr
-        noise = rng.standard_normal(L) * (sg / 1.2) ** 2 * 0.22
-        add((tgt - 1.2) * sr, noise)
-    for x in IMPACTS:
-        sg = np.arange(int(0.8 * sr)) / sr
-        add(x * sr, 0.5 * np.sin(2 * np.pi * (35 + 60 * np.exp(-sg * 8)) * sg) * np.exp(-sg * 4) + 0.15 * rng.standard_normal(len(sg)) * np.exp(-sg * 18))
-    out *= np.minimum(1, tt / 0.05) * np.minimum(1, (DUR - tt) / 0.6)
-    out = np.tanh(out * 1.4)
-    out = (out / np.max(np.abs(out)) * 0.85 * 32767).astype(np.int16)
+        if L > 0: out[s:s + L] += sig[:L]
+    mb = BEAT * 2                      # music beat (~62 bpm)
+    keys = [
+        [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]],   # Fmaj7 Em7 Dm7 Cmaj7
+        [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]],   # Am7 Fmaj7 Cmaj7 G7
+        [[50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59], [45, 48, 52, 55]],   # Dm7 G7 Cmaj7 Am7
+    ]
+    prog = keys[seed % len(keys)]
+    bar = mb * 2                       # two music beats per chord
+    def epiano(f, L):
+        t = np.arange(L) / sr
+        env = (1 - np.exp(-t * 60)) * np.exp(-t * 1.1)
+        trem = 1 + 0.06 * np.sin(2 * np.pi * 4.5 * t)
+        tone = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 3) \
+               + 0.5 * np.sin(2 * np.pi * f * 1.003 * t)
+        return tone * env * trem
+    for ci in range(int(DUR / bar) + 1):
+        ch = prog[ci % 4]; st = ci * bar
+        for k, m in enumerate(ch):                     # slightly strummed chord
+            add((st + k * 0.025) * sr, 0.055 * epiano(440 * 2 ** ((m - 69) / 12), int(bar * 1.3 * sr)))
+        fb = 440 * 2 ** ((ch[0] - 24 - 69) / 12)       # round bass
+        tb = np.arange(int(bar * sr)) / sr
+        add(st * sr, 0.13 * np.sin(2 * np.pi * fb * tb) * (1 - np.exp(-tb * 40)) * np.exp(-tb * 0.8))
+        # little melody note on the off-beat
+        m2 = ch[(ci + 2) % 4] + 12; tm = np.arange(int(0.9 * sr)) / sr
+        add((st + mb * 1.5) * sr, 0.03 * np.sin(2 * np.pi * 440 * 2 ** ((m2 - 69) / 12) * tm) * np.exp(-tm * 2.5))
+    for b in range(int(DUR / mb) + 1):                 # soft kick on 1, rim/snap on 2, brushed hats
+        t0 = b * mb; tk = np.arange(int(0.35 * sr)) / sr
+        if b % 2 == 0:
+            add(t0 * sr, 0.32 * np.sin(2 * np.pi * (45 + 50 * np.exp(-tk * 25)) * tk) * np.exp(-tk * 9))
+        else:
+            nz = rng.standard_normal(5000); nz = np.convolve(nz, np.ones(6) / 6, "same")
+            add(t0 * sr, 0.07 * nz * np.exp(-np.arange(5000) / 700))
+        for h in (0.5,):
+            hz = rng.standard_normal(2500); hz = hz - np.convolve(hz, np.ones(4) / 4, "same")
+            add((t0 + mb * h) * sr, 0.025 * hz * np.exp(-np.arange(2500) / 400))
+    # warm it up: gentle low-pass + soft vinyl noise
+    k = np.ones(5) / 5; out = np.convolve(out, k, "same")
+    out += 0.004 * np.convolve(rng.standard_normal(n), np.ones(20) / 20, "same")
+    out *= np.minimum(1, tt / 0.4) * np.minimum(1, (DUR - tt) / 1.0)
+    out = (out / (np.max(np.abs(out)) + 1e-9) * 0.62 * 32767).astype(np.int16)
     with wave.open(path, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes())
-
