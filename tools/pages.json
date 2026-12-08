@@ -1,12 +1,306 @@
 {
- "itfresher.jobs":        {"name": "Software Fresher Jobs",    "ref": "page03", "categories": ["it", "software"],             "color1": [37, 99, 235],  "color2": [14, 165, 233], "accent": [250, 204, 21],  "tags": "#softwarejobs #itjobs #fresherjobs #techjobs #jobsindia"},
- "offcampus.jobs.india":  {"name": "Off Campus Jobs",          "ref": "page02", "categories": ["offcampus", "it", "any"],     "color1": [124, 58, 237], "color2": [219, 39, 119], "accent": [253, 224, 71],  "tags": "#offcampusdrive #offcampusjobs #fresherjobs #2026batch #jobsindia"},
- "fresherjobs.daily":     {"name": "Fresher Jobs Daily",       "ref": "page01", "categories": ["any"],                        "color1": [5, 150, 105],  "color2": [16, 185, 129], "accent": [255, 255, 255], "tags": "#fresherjobs #jobsforfreshers #jobsindia #hiring #firstjob"},
- "freshers.hiringnow":    {"name": "Freshers Hiring Now",      "ref": "page04", "categories": ["any"],                        "color1": [225, 29, 72],  "color2": [249, 115, 22], "accent": [255, 241, 118], "tags": "#nowhiring #fresherjobs #hiringfreshers #jobsindia #careers"},
- "graduatejobs.hub":      {"name": "Graduate Jobs Hub",        "ref": "page05", "categories": ["graduate", "management", "finance", "any"], "color1": [67, 56, 202], "color2": [147, 51, 234], "accent": [110, 231, 183], "tags": "#graduatejobs #fresherjobs #jobsindia #careers #hiring"},
- "nonit.fresherjobs":     {"name": "Non-IT Fresher Jobs",      "ref": "page06", "categories": ["nonit", "finance", "hr", "sales", "banking"], "color1": [234, 88, 12], "color2": [245, 158, 11], "accent": [255, 255, 255], "tags": "#nonitjobs #fresherjobs #accountingjobs #hrjobs #jobsindia"},
- "bpo.fresherjobs":       {"name": "BPO Fresher Jobs",         "ref": "page07", "categories": ["bpo", "support"],             "color1": [13, 148, 136], "color2": [8, 145, 178],  "accent": [254, 240, 138], "tags": "#bpojobs #customersupport #fresherjobs #backofficejobs #jobsindia"},
- "workfromhome.jobs.in":  {"name": "Work From Home Jobs",      "ref": "page08", "categories": ["remote"],                     "color1": [15, 118, 110], "color2": [79, 70, 229],  "accent": [252, 211, 77],  "tags": "#workfromhomejobs #remotejobs #wfhjobs #fresherjobs #jobsindia"},
- "engineering.fresherjobs": {"name": "Engineering Fresher Jobs", "ref": "page09", "categories": ["mechanical", "civil", "electrical", "core"], "color1": [30, 41, 59], "color2": [220, 38, 38], "accent": [251, 191, 36], "tags": "#engineeringjobs #mechanicaljobs #getjobs #fresherjobs #jobsindia"},
- "firstjob.alerts":       {"name": "First Job Alerts",         "ref": "page10", "categories": ["any"],                        "color1": [190, 24, 93],  "color2": [124, 58, 237], "accent": [167, 243, 208], "tags": "#firstjob #fresherjobs #jobalert #jobsindia #careers"}
+ "itfresher.jobs": {
+  "name": "Software Fresher Jobs",
+  "ref": "page03",
+  "categories": [
+   "it",
+   "software"
+  ],
+  "color1": [
+   37,
+   99,
+   235
+  ],
+  "color2": [
+   14,
+   165,
+   233
+  ],
+  "accent": [
+   250,
+   204,
+   21
+  ],
+  "tags": "#softwarejobs #itjobs #fresherjobs #techjobs #jobsindia",
+  "style": {
+   "theme": "ocean",
+   "font": "fira",
+   "radius": 24,
+   "cta": "COMMENT \"JOB\""
+  }
+ },
+ "offcampus.jobs.india": {
+  "name": "Off Campus Jobs",
+  "ref": "page02",
+  "categories": [
+   "offcampus",
+   "it",
+   "any"
+  ],
+  "color1": [
+   124,
+   58,
+   237
+  ],
+  "color2": [
+   219,
+   39,
+   119
+  ],
+  "accent": [
+   253,
+   224,
+   71
+  ],
+  "tags": "#offcampusdrive #offcampusjobs #fresherjobs #2026batch #jobsindia",
+  "style": {
+   "theme": "night",
+   "font": "anton",
+   "radius": 10,
+   "cta": "TYPE \"JOB\" BELOW"
+  }
+ },
+ "fresherjobs.daily": {
+  "name": "Fresher Jobs Daily",
+  "ref": "page01",
+  "categories": [
+   "any"
+  ],
+  "color1": [
+   5,
+   150,
+   105
+  ],
+  "color2": [
+   16,
+   185,
+   129
+  ],
+  "accent": [
+   255,
+   255,
+   255
+  ],
+  "tags": "#fresherjobs #jobsforfreshers #jobsindia #hiring #firstjob",
+  "style": {
+   "theme": "vivid",
+   "font": "archivo",
+   "radius": 44,
+   "cta": "COMMENT \"JOB\""
+  }
+ },
+ "freshers.hiringnow": {
+  "name": "Freshers Hiring Now",
+  "ref": "page04",
+  "categories": [
+   "any"
+  ],
+  "color1": [
+   225,
+   29,
+   72
+  ],
+  "color2": [
+   249,
+   115,
+   22
+  ],
+  "accent": [
+   255,
+   241,
+   118
+  ],
+  "tags": "#nowhiring #fresherjobs #hiringfreshers #jobsindia #careers",
+  "style": {
+   "theme": "sunset",
+   "font": "montserrat",
+   "radius": 44,
+   "cta": "DROP \"JOB\" BELOW"
+  }
+ },
+ "graduatejobs.hub": {
+  "name": "Graduate Jobs Hub",
+  "ref": "page05",
+  "categories": [
+   "graduate",
+   "management",
+   "finance",
+   "any"
+  ],
+  "color1": [
+   67,
+   56,
+   202
+  ],
+  "color2": [
+   147,
+   51,
+   234
+  ],
+  "accent": [
+   110,
+   231,
+   183
+  ],
+  "tags": "#graduatejobs #fresherjobs #jobsindia #careers #hiring",
+  "style": {
+   "theme": "paper",
+   "font": "bitter",
+   "radius": 16,
+   "cta": "COMMENT \"JOB\""
+  }
+ },
+ "nonit.fresherjobs": {
+  "name": "Non-IT Fresher Jobs",
+  "ref": "page06",
+  "categories": [
+   "nonit",
+   "finance",
+   "hr",
+   "sales",
+   "banking"
+  ],
+  "color1": [
+   234,
+   88,
+   12
+  ],
+  "color2": [
+   245,
+   158,
+   11
+  ],
+  "accent": [
+   255,
+   255,
+   255
+  ],
+  "tags": "#nonitjobs #fresherjobs #accountingjobs #hrjobs #jobsindia",
+  "style": {
+   "theme": "vivid",
+   "font": "fira",
+   "radius": 10,
+   "cta": "TYPE \"JOB\" BELOW"
+  }
+ },
+ "bpo.fresherjobs": {
+  "name": "BPO Fresher Jobs",
+  "ref": "page07",
+  "categories": [
+   "bpo",
+   "support"
+  ],
+  "color1": [
+   13,
+   148,
+   136
+  ],
+  "color2": [
+   8,
+   145,
+   178
+  ],
+  "accent": [
+   254,
+   240,
+   138
+  ],
+  "tags": "#bpojobs #customersupport #fresherjobs #backofficejobs #jobsindia",
+  "style": {
+   "theme": "night",
+   "font": "montserrat",
+   "radius": 32,
+   "cta": "DROP \"JOB\" BELOW"
+  }
+ },
+ "workfromhome.jobs.in": {
+  "name": "Work From Home Jobs",
+  "ref": "page08",
+  "categories": [
+   "remote"
+  ],
+  "color1": [
+   15,
+   118,
+   110
+  ],
+  "color2": [
+   79,
+   70,
+   229
+  ],
+  "accent": [
+   252,
+   211,
+   77
+  ],
+  "tags": "#workfromhomejobs #remotejobs #wfhjobs #fresherjobs #jobsindia",
+  "style": {
+   "theme": "paper",
+   "font": "fira",
+   "radius": 44,
+   "cta": "COMMENT \"JOB\""
+  }
+ },
+ "engineering.fresherjobs": {
+  "name": "Engineering Fresher Jobs",
+  "ref": "page09",
+  "categories": [
+   "mechanical",
+   "civil",
+   "electrical",
+   "core"
+  ],
+  "color1": [
+   30,
+   41,
+   59
+  ],
+  "color2": [
+   220,
+   38,
+   38
+  ],
+  "accent": [
+   251,
+   191,
+   36
+  ],
+  "tags": "#engineeringjobs #mechanicaljobs #getjobs #fresherjobs #jobsindia",
+  "style": {
+   "theme": "night",
+   "font": "anton",
+   "radius": 24,
+   "cta": "TYPE \"JOB\" BELOW"
+  }
+ },
+ "firstjob.alerts": {
+  "name": "First Job Alerts",
+  "ref": "page10",
+  "categories": [
+   "any"
+  ],
+  "color1": [
+   190,
+   24,
+   93
+  ],
+  "color2": [
+   124,
+   58,
+   237
+  ],
+  "accent": [
+   167,
+   243,
+   208
+  ],
+  "tags": "#firstjob #fresherjobs #jobalert #jobsindia #careers",
+  "style": {
+   "theme": "vivid",
+   "font": "bitter",
+   "radius": 32,
+   "cta": "DROP \"JOB\" BELOW"
+  }
+ }
 }

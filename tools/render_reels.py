@@ -5,7 +5,21 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 GF = os.environ.get("FONTS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")) + "/"
 def P(w, s): return ImageFont.truetype(GF + f"Poppins-{w}.ttf", s)
-def ARC(s): return ImageFont.truetype(GF + "ArchivoBlack-Regular.ttf", s)
+_FONTS = {"archivo": ("ArchivoBlack-Regular.ttf", None), "anton": ("Anton-Regular.ttf", None),
+          "fira": ("FiraSans-Black.ttf", None), "montserrat": ("Montserrat[wght].ttf", 900),
+          "bitter": ("Bitter[wght].ttf", 850)}
+STYLE = {"font": "archivo", "radius": 44, "cta": 'COMMENT "JOB"'}
+_fcache = {}
+def ARC(s):
+    key = (STYLE["font"], s)
+    if key not in _fcache:
+        fn, w = _FONTS.get(STYLE["font"], _FONTS["archivo"])
+        f = ImageFont.truetype(GF + fn, s)
+        if w:
+            try: f.set_variation_by_axes([w])
+            except Exception: pass
+        _fcache[key] = f
+    return _fcache[key]
 
 W, H, FPS, DUR = 1080, 1920, 30, 9
 OUT = os.environ.get("REELS_DIR", "./reels"); os.makedirs(OUT, exist_ok=True)
@@ -23,9 +37,11 @@ PAGES = {
     "nonit.fresherjobs":    ("Non-IT Fresher Jobs",   (234, 88, 12),  (245, 158, 11), (255, 255, 255)),
     "bpo.fresherjobs":      ("BPO Fresher Jobs",      (13, 148, 136), (8, 145, 178),  (254, 240, 138)),
 }
+PAGE_STYLE = {}
 if os.path.exists(os.environ.get("PAGES_FILE", "pages.json")):
     for k, v in json.load(open(os.environ.get("PAGES_FILE", "pages.json"))).items():
         PAGES[k] = (v["name"], tuple(v["color1"]), tuple(v["color2"]), tuple(v["accent"]))
+        PAGE_STYLE[k] = v.get("style", {})
 INK = (17, 24, 39); WHITE = (255, 255, 255); MUTED = (107, 114, 128)
 # visual themes, rotated so pages don't look copy-pasted
 THEMES = {
@@ -82,7 +98,7 @@ def hl_line(im, text, font, x, y, box, ink, scale):
     padx, pady = 26, 16
     layer = Image.new("RGBA", (int(tw + 2 * padx), int(th + 2 * pady + 10)), (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
-    ld.rounded_rectangle([0, 0, layer.width - 1, layer.height - 1], radius=18, fill=box)
+    ld.rounded_rectangle([0, 0, layer.width - 1, layer.height - 1], radius=min(18, STYLE["radius"]), fill=box)
     ld.text((padx, pady - bb[1]), text, font=font, fill=ink)
     w2, h2 = max(1, int(layer.width * scale)), max(1, int(layer.height * scale))
     layer = layer.resize((w2, h2), Image.LANCZOS)
@@ -153,7 +169,7 @@ def build_card(job, col, acc):
     for _, _, vl in wrapped: h += 34 + len(vl) * 48 + 30
     h += 26
     card = Image.new("RGBA", (cw, h), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
-    d.rounded_rectangle([0, 0, cw - 1, h - 1], radius=44, fill=TH["card_bg"])
+    d.rounded_rectangle([0, 0, cw - 1, h - 1], radius=STYLE["radius"], fill=TH["card_bg"])
     x = 56; y = 56
     badge = job.get("badge", "NOW HIRING"); bfnt = P("Bold", 26); bw = d.textlength(badge, font=bfnt)
     bcol = acc if TH["name"] in ("night", "paper") else col
@@ -172,11 +188,11 @@ def build_card(job, col, acc):
 
 def cta_bubble(acc, col):
     f = ARC(50); tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    t1 = "COMMENT \"JOB\""; t2 = "We'll DM you the apply link"
+    t1 = STYLE["cta"]; t2 = "We'll DM you the apply link"
     w = int(max(tmp.textlength(t1, font=f), tmp.textlength(t2, font=P("Medium", 32))) + 90)
     h = 170
     b = Image.new("RGBA", (w, h + 34), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
-    d.rounded_rectangle([0, 0, w - 1, h], radius=40, fill=INK)
+    d.rounded_rectangle([0, 0, w - 1, h], radius=min(40, STYLE["radius"]), fill=INK)
     d.polygon([(70, h - 2), (120, h - 2), (66, h + 32)], fill=INK)
     d.text((45, 26), t1, font=f, fill=acc)
     d.text((45, 104), t2, font=P("Medium", 32), fill=WHITE)
@@ -190,8 +206,11 @@ T_ROWS = BEAT * 6            # rows start
 T_CTA  = BEAT * 13           # CTA slam
 IMPACTS = T_HOOK + [T_CARD, T_CTA]
 
-def render(job, idx, stem=None, theme="vivid", hook=0):
+def render(job, idx, stem=None, theme=None, hook=0):
     HOOK_VARIANT[0] = hook
+    ps = PAGE_STYLE.get(job["page"], {})
+    STYLE.update({"font": ps.get("font", "archivo"), "radius": ps.get("radius", 44), "cta": ps.get("cta", 'COMMENT "JOB"')})
+    theme = theme or ps.get("theme", "vivid")
     name, c1, c2, acc = PAGES[job["page"]]
     g1, g2 = set_theme(theme, c1, c2)
     base = gradient(g1, g2); col = c1
@@ -204,7 +223,7 @@ def render(job, idx, stem=None, theme="vivid", hook=0):
         top_y = SAFE_TOP + 120
     card_y = top_y; bub_y = card_y + card.height + 40
     shadow = Image.new("RGBA", (card.width + 80, card.height + 80), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle([40, 50, card.width + 40, card.height + 40], radius=44, fill=(0, 0, 0, 90))
+    ImageDraw.Draw(shadow).rounded_rectangle([40, 50, card.width + 40, card.height + 40], radius=STYLE["radius"], fill=(0, 0, 0, 90))
     shadow = shadow.filter(ImageFilter.GaussianBlur(22))
     hooks = hook_lines(job); hfonts = [ARC(70), ARC(92), ARC(84)]
     styles = [(acc, INK), (WHITE, INK), (INK, acc)]
@@ -254,7 +273,7 @@ def render(job, idx, stem=None, theme="vivid", hook=0):
             cut = int(c2im.height * (0.34 + 0.66 * reveal))
             if cut < c2im.height:
                 ImageDraw.Draw(c2im).rectangle([0, cut, c2im.width, c2im.height], fill=(0, 0, 0, 0))
-                ImageDraw.Draw(c2im).rounded_rectangle([0, cut - 44, c2im.width - 1, cut], radius=44, fill=TH["card_bg"])
+                ImageDraw.Draw(c2im).rounded_rectangle([0, cut - STYLE["radius"], c2im.width - 1, cut], radius=STYLE["radius"], fill=TH["card_bg"])
             sh = shadow.crop((0, 0, shadow.width, min(shadow.height, cut + 60))) if cut < c2im.height else shadow
             im.alpha_composite(sh, (SAFE_L - 40, card_y - 40 + yoff))
             im.alpha_composite(c2im, (SAFE_L, card_y + yoff))

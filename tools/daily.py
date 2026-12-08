@@ -41,7 +41,7 @@ for j in jobs:
     n = count[h] = count.get(h, 0) + 1
     if n > len(SLOTS): print("extra job skipped for", h); continue
     pi = order.index(h)
-    theme = THEMES[(day_no + pi + n) % len(THEMES)]
+    theme = PAGES[h].get("style", {}).get("theme") or THEMES[(day_no + pi + n) % len(THEMES)]
     stem = f"{h.replace('.', '-')}-{n}"
     f = R.render(dict(j), n, stem=stem, theme=theme, hook=day_no + pi * 2 + n)
     hh, mm = map(int, SLOTS[n - 1].split(":"))
