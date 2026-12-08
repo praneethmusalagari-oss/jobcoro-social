@@ -29,6 +29,7 @@ Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/p
    salary?, last_date?, badge?, apply}). Use badge "CLOSING SOON" if last date is within 3 days.
 6. Run `python3 tools/daily.py DATE` from the repo root. It renders the reels (rotating
    vivid/night/paper styles) and writes reels/DATE/posts.json.
+6b. Run `python3 tools/build_pages.py` (updates the per-page 'Today's jobs' pages in docs/ with official apply links).
 7. Append "DATE | page | company | role | apply" lines to reels/posted.txt.
    Delete reel folders older than 14 days (keep jobs.json/posts.json files).
    Commit as "Jobcoro Social <praneethmusalagari@gmail.com>" and push to main.
