@@ -16,6 +16,7 @@ for d in days:
     for j in json.load(open(f)):
         if j.get("page") in by_page and j.get("apply"):
             by_page[j["page"]].append((d, j))
+for h in by_page: by_page[h].sort(key=lambda x: (x[0], not x[1].get('closed')), reverse=True)
 
 def esc(x): return html.escape(str(x or ""))
 
@@ -42,6 +43,9 @@ for h, p in PAGES.items():
         if j.get("salary"): rows.append(f'💰 {esc(j["salary"])}')
         if j.get("last_date"): rows.append(f'⏰ Last date: {esc(j["last_date"])}')
         badge = f'<div class="badge">{esc(j["badge"])}</div>' if j.get("badge") else ""
+        if j.get("closed"):
+            body.append(f'<div class="card" style="opacity:.6"><div class="badge" style="background:#e5e7eb;color:#374151">OPENING CLOSED</div><div class="co">{esc(j["company"])}</div><div class="role">{esc(j["role"])}</div><div class="row">This opening has closed. See their other openings:</div><a class="btn" style="background:#6b7280" href="{esc(j.get("careers") or j["apply"])}" target="_blank" rel="noopener">{esc(j["company"])} careers →</a></div>')
+            continue
         body.append(f'<div class="card">{badge}<div class="co">{esc(j["company"])}</div><div class="role">{esc(j["role"])}</div>'
                     + "".join(f'<div class="row">{r}</div>' for r in rows)
                     + f'<a class="btn" href="{esc(j["apply"])}" target="_blank" rel="noopener">Apply on official site →</a></div>')

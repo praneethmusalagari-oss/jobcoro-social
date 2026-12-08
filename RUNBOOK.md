@@ -18,6 +18,8 @@ Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/p
    - If a category is thin, 1-2 WebSearch calls (e.g. "BPO non voice freshers hiring <month year>",
      "graduate engineer trainee mechanical freshers <month year>").
    - Only use jobs that have an official company careers/ATS link and are 0-2 years / fresher.
+   - CHECK EVERY APPLY LINK before using it: WebFetch it and skip the job if the page says it doesn't exist,
+     is no longer available, is closed, or shows only a generic careers page. Prefer jobs posted in the last 3 days.
    - Skip anything already in reels/posted.txt (company + role).
 4. Assign 2 jobs to each page in tools/channels.json, matching the page topic:
    itfresher.jobs = software/IT; offcampus.jobs.india = off-campus drives / big brands;
