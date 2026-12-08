@@ -27,6 +27,19 @@ if os.path.exists(os.environ.get("PAGES_FILE", "pages.json")):
     for k, v in json.load(open(os.environ.get("PAGES_FILE", "pages.json"))).items():
         PAGES[k] = (v["name"], tuple(v["color1"]), tuple(v["color2"]), tuple(v["accent"]))
 INK = (17, 24, 39); WHITE = (255, 255, 255); MUTED = (107, 114, 128)
+# visual themes, rotated so pages don't look copy-pasted
+THEMES = {
+ "vivid": dict(card_bg=WHITE, card_ink=INK, card_muted=MUTED, divider=(229, 231, 235), head=WHITE),
+ "night": dict(card_bg=(24, 24, 32), card_ink=WHITE, card_muted=(156, 163, 175), divider=(55, 55, 70), head=WHITE),
+ "paper": dict(card_bg=None, card_ink=WHITE, card_muted=(235, 235, 245), divider=(255, 255, 255), head=INK),
+}
+TH = dict(THEMES["vivid"], name="vivid")
+def set_theme(name, c1, c2):
+    TH.clear(); TH.update(THEMES[name]); TH["name"] = name
+    if name == "paper": TH["card_bg"] = c1
+    return {"vivid": (c1, c2),
+            "night": (tuple(int(v * 0.12) + 8 for v in c1), tuple(int(v * 0.30) + 10 for v in c2)),
+            "paper": ((250, 247, 240), tuple(int(240 + (v - 240) * 0.18) for v in c2))}[name]
 def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 def ease(t): t = max(0.0, min(1.0, t)); return 1 - (1 - t) ** 3
 def back(t, s=1.7):
@@ -43,19 +56,19 @@ def bg_frame(base, t, acc):
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     for i, (cx, cy, r, sp) in enumerate([(880, 300, 260, 0.6), (150, 1500, 320, 0.45), (950, 1650, 180, 0.8)]):
         dx = 40 * math.sin(t * sp + i); dy = 30 * math.cos(t * sp * 0.8 + i)
-        d.ellipse([cx - r + dx, cy - r + dy, cx + r + dx, cy + r + dy], fill=(255, 255, 255, 26))
+        d.ellipse([cx - r + dx, cy - r + dy, cx + r + dx, cy + r + dy], fill={'paper': tuple(acc) + (70,), 'night': tuple(acc) + (34,)}.get(TH['name'], (255, 255, 255, 26)))
     for gx in range(0, W, 60):                     # dotted texture
         for gy in range(0, H, 60):
             d.ellipse([gx, gy, gx + 4, gy + 4], fill=(255, 255, 255, 18))
     return Image.alpha_composite(im, ov)
 
 def header(d, page, name, acc):
-    d.ellipse([SAFE_L, SAFE_TOP + 10, SAFE_L + 70, SAFE_TOP + 80], fill=WHITE)
+    d.ellipse([SAFE_L, SAFE_TOP + 10, SAFE_L + 70, SAFE_TOP + 80], fill=WHITE if TH["head"] == WHITE else INK)
     ini = "".join(w[0] for w in name.split()[:2]).upper()
     f = P("Bold", 28); tw = d.textlength(ini, font=f)
-    d.text((SAFE_L + 35 - tw / 2, SAFE_TOP + 26), ini, font=f, fill=INK)
-    d.text((SAFE_L + 90, SAFE_TOP + 12), name, font=P("Bold", 32), fill=WHITE)
-    d.text((SAFE_L + 90, SAFE_TOP + 52), "@" + page, font=P("Medium", 24), fill=(255, 255, 255, 210))
+    d.text((SAFE_L + 35 - tw / 2, SAFE_TOP + 26), ini, font=f, fill=INK if TH["head"] == WHITE else WHITE)
+    d.text((SAFE_L + 90, SAFE_TOP + 12), name, font=P("Bold", 32), fill=TH["head"])
+    d.text((SAFE_L + 90, SAFE_TOP + 52), "@" + page, font=P("Medium", 24), fill=TH["head"])
 
 def hl_line(im, text, font, x, y, box, ink, scale):
     """caption-style highlighted text with a pop animation"""
@@ -108,6 +121,8 @@ def icon(d, kind, cx, cy, col):
         d.rectangle([cx - 18, cy - 14, cx + 18, cy - 4], fill=w)
         d.line([cx - 9, cy - 22, cx - 9, cy - 10], fill=w, width=4); d.line([cx + 9, cy - 22, cx + 9, cy - 10], fill=w, width=4)
 
+def c_icon(c): return tuple(min(255, int(v * 1.25)) for v in c)
+
 def build_card(job, col, acc):
     """render the white job card once; return image (RGBA)"""
     cw = SAFE_R - SAFE_L; tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
@@ -125,19 +140,20 @@ def build_card(job, col, acc):
     for _, _, vl in wrapped: h += 34 + len(vl) * 48 + 30
     h += 26
     card = Image.new("RGBA", (cw, h), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
-    d.rounded_rectangle([0, 0, cw - 1, h - 1], radius=44, fill=WHITE)
+    d.rounded_rectangle([0, 0, cw - 1, h - 1], radius=44, fill=TH["card_bg"])
     x = 56; y = 56
     badge = job.get("badge", "NOW HIRING"); bfnt = P("Bold", 26); bw = d.textlength(badge, font=bfnt)
-    d.rounded_rectangle([x, y, x + bw + 44, y + 54], radius=27, fill=col)
-    d.text((x + 22, y + 10), badge, font=bfnt, fill=WHITE); y += 54 + 20
-    for ln in clines: d.text((x, y), ln, font=cf, fill=INK); y += cf.size + 8
+    bcol = acc if TH["name"] != "vivid" else col
+    d.rounded_rectangle([x, y, x + bw + 44, y + 54], radius=27, fill=bcol)
+    d.text((x + 22, y + 10), badge, font=bfnt, fill=INK if bcol == acc else WHITE); y += 54 + 20
+    for ln in clines: d.text((x, y), ln, font=cf, fill=TH["card_ink"]); y += cf.size + 8
     y += 6
-    for ln in rlines: d.text((x, y), ln, font=rf, fill=col); y += rf.size + 14
-    y += 30; d.line([x, y, cw - 56, y], fill=(229, 231, 235), width=2); y += 32
+    for ln in rlines: d.text((x, y), ln, font=rf, fill=col if TH["name"] == "vivid" else acc); y += rf.size + 14
+    y += 30; d.line([x, y, cw - 56, y], fill=TH["divider"], width=2); y += 32
     for k, lab, vl in wrapped:
-        icon(d, k, x + 34, y + 40, col)
-        d.text((x + 96, y), lab.upper(), font=lf, fill=MUTED); y += 34
-        for ln in vl: d.text((x + 96, y), ln, font=vf, fill=INK); y += 48
+        icon(d, k, x + 34, y + 40, col if TH["name"] == "vivid" else (INK if TH["name"] == "paper" else c_icon(col)))
+        d.text((x + 96, y), lab.upper(), font=lf, fill=TH["card_muted"]); y += 34
+        for ln in vl: d.text((x + 96, y), ln, font=vf, fill=TH["card_ink"]); y += 48
         y += 30
     return card
 
@@ -161,9 +177,10 @@ T_ROWS = BEAT * 6            # rows start
 T_CTA  = BEAT * 13           # CTA slam
 IMPACTS = T_HOOK + [T_CARD, T_CTA]
 
-def render(job, idx, stem=None):
+def render(job, idx, stem=None, theme="vivid"):
     name, c1, c2, acc = PAGES[job["page"]]
-    base = gradient(c1, c2); col = c1
+    g1, g2 = set_theme(theme, c1, c2)
+    base = gradient(g1, g2); col = c1
     card = build_card(job, col, acc); bubble = cta_bubble(acc, col)
     total = card.height + 40 + bubble.height
     top_y = max(SAFE_TOP + 130, (SAFE_TOP + 110 + SAFE_BOT - total) // 2)
@@ -177,6 +194,8 @@ def render(job, idx, stem=None):
     shadow = shadow.filter(ImageFilter.GaussianBlur(22))
     hooks = hook_lines(job); hfonts = [ARC(70), ARC(92), ARC(84)]
     styles = [(acc, INK), (WHITE, INK), (INK, acc)]
+    if theme == "paper": styles = [(c1, WHITE), (INK, WHITE), (c1, WHITE)]
+    arrow = c1 if theme == "paper" else acc
     stem = stem or f"{job['page'].replace('.', '-')}-reel-{idx}"
     wav = f"{TMP}/{stem}.wav"; music(wav, sum(map(ord, stem)))
     out = f"{OUT}/{stem}.mp4"
@@ -221,7 +240,7 @@ def render(job, idx, stem=None):
             cut = int(c2im.height * (0.34 + 0.66 * reveal))
             if cut < c2im.height:
                 ImageDraw.Draw(c2im).rectangle([0, cut, c2im.width, c2im.height], fill=(0, 0, 0, 0))
-                ImageDraw.Draw(c2im).rounded_rectangle([0, cut - 44, c2im.width - 1, cut], radius=44, fill=WHITE)
+                ImageDraw.Draw(c2im).rounded_rectangle([0, cut - 44, c2im.width - 1, cut], radius=44, fill=TH["card_bg"])
             sh = shadow.crop((0, 0, shadow.width, min(shadow.height, cut + 60))) if cut < c2im.height else shadow
             im.alpha_composite(sh, (SAFE_L - 40, card_y - 40 + yoff))
             im.alpha_composite(c2im, (SAFE_L, card_y + yoff))
@@ -236,8 +255,8 @@ def render(job, idx, stem=None):
             if k > 1:
                 bob = int(14 * math.sin((t - T_CTA) * 2 * math.pi / BEAT))
                 ax, ay = 960, 1480 + bob
-                d.polygon([(ax - 30, ay - 40), (ax + 30, ay - 40), (ax, ay + 10)], fill=acc)
-                d.rectangle([ax - 10, ay - 90, ax + 10, ay - 38], fill=acc)
+                d.polygon([(ax - 30, ay - 40), (ax + 30, ay - 40), (ax, ay + 10)], fill=arrow)
+                d.rectangle([ax - 10, ay - 90, ax + 10, ay - 38], fill=arrow)
         frame = im.convert("RGB")
         # ---- global beat zoom-pulse + impact shake + flash
         ph = (t % BEAT) / BEAT
