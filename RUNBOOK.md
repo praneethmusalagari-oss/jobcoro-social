@@ -11,7 +11,7 @@ Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/p
 1. Attach and clone this repo with push access (add_repo praneethmusalagari-oss/jobcoro-social,
    access push), shallow clone to /home/claude/jobcoro-social. `pip install pillow numpy
    --break-system-packages` if missing; ffmpeg must exist.
-2. Today's date in IST = DATE (YYYY-MM-DD).
+2. Today's date in IST = DATE (YYYY-MM-DD). If reels/DATE/posts.json already exists, today is already done: stop and report "already scheduled".
 3. Find fresh fresher jobs (max ~4 web calls):
    - WebFetch https://freshershunt.in/off-campus-drive-jobs/ and ask for every job with
      company, role, location, experience/batch, salary, last date and the official apply link.
