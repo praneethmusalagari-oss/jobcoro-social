@@ -20,8 +20,8 @@ import render_reels as R
 PAGES = json.load(open("pages.json"))
 CHANNELS = json.load(open("channels.json"))
 RAW = "https://raw.githubusercontent.com/praneethmusalagari-oss/jobcoro-social/main/reels/"
-THEMES = ["vivid", "night", "paper"]
-SLOTS = ["13:00", "19:00"]
+THEMES = ["vivid", "night", "sunset", "paper", "ocean"]
+SLOTS = ["09:00", "13:30", "19:00"]
 day_no = datetime.date.fromisoformat(date).toordinal() if date[0].isdigit() else 0
 
 def caption(j, p):
@@ -43,7 +43,7 @@ for j in jobs:
     pi = order.index(h)
     theme = THEMES[(day_no + pi + n) % len(THEMES)]
     stem = f"{h.replace('.', '-')}-{n}"
-    f = R.render(dict(j), n, stem=stem, theme=theme)
+    f = R.render(dict(j), n, stem=stem, theme=theme, hook=day_no + pi * 2 + n)
     hh, mm = map(int, SLOTS[n - 1].split(":"))
     due = f"{date}T{hh:02d}:{mm + 4 * pi:02d}:00+05:30"
     posts.append({"page": h, "channelId": CHANNELS.get(h), "dueAt": due, "theme": theme,

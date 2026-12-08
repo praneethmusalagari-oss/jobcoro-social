@@ -32,6 +32,8 @@ THEMES = {
  "vivid": dict(card_bg=WHITE, card_ink=INK, card_muted=MUTED, divider=(229, 231, 235), head=WHITE),
  "night": dict(card_bg=(24, 24, 32), card_ink=WHITE, card_muted=(156, 163, 175), divider=(55, 55, 70), head=WHITE),
  "paper": dict(card_bg=None, card_ink=WHITE, card_muted=(235, 235, 245), divider=(255, 255, 255), head=INK),
+ "sunset": dict(card_bg=WHITE, card_ink=INK, card_muted=MUTED, divider=(229, 231, 235), head=WHITE),
+ "ocean": dict(card_bg=WHITE, card_ink=INK, card_muted=MUTED, divider=(229, 231, 235), head=WHITE),
 }
 TH = dict(THEMES["vivid"], name="vivid")
 def set_theme(name, c1, c2):
@@ -39,7 +41,9 @@ def set_theme(name, c1, c2):
     if name == "paper": TH["card_bg"] = c1
     return {"vivid": (c1, c2),
             "night": (tuple(int(v * 0.12) + 8 for v in c1), tuple(int(v * 0.30) + 10 for v in c2)),
-            "paper": ((250, 247, 240), tuple(int(240 + (v - 240) * 0.18) for v in c2))}[name]
+            "paper": ((250, 247, 240), tuple(int(240 + (v - 240) * 0.18) for v in c2)),
+            "sunset": ((244, 63, 94), (251, 146, 60)),
+            "ocean": ((8, 47, 73), (14, 165, 233))}[name]
 def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 def ease(t): t = max(0.0, min(1.0, t)); return 1 - (1 - t) ** 3
 def back(t, s=1.7):
@@ -85,13 +89,22 @@ def hl_line(im, text, font, x, y, box, ink, scale):
     im.alpha_composite(layer, (int(x), int(y + (layer.height - h2) / 2)))
     return th + 2 * pady + 10
 
-def hook_lines(job):
-    c = job["company"]
+def _tail(job):
     if job.get("last_date"):
-        return ["FRESHERS!", f"{c} is hiring", "APPLY BY " + " ".join(job["last_date"].split()[:2]).rstrip(",").upper()]
+        return "APPLY BY " + " ".join(job["last_date"].split()[:2]).rstrip(",").upper()
     if job.get("salary"):
-        return ["FRESHERS!", f"{c} is hiring", job["salary"].replace("Rs", "₹").upper()]
-    return ["FRESHERS!", f"{c}", "is hiring now"]
+        return job["salary"].replace("Rs", "₹").upper()
+    loc = job["location"].split("/")[0].split("(")[0].strip()
+    return ("IN " + loc).upper() if len(loc) <= 14 else "APPLY TODAY"
+
+HOOK_VARIANT = [0]
+def hook_lines(job):
+    c = job["company"]; v = HOOK_VARIANT[0] % 5
+    return [["FRESHERS!", f"{c} is hiring", _tail(job)],
+            ["NO EXPERIENCE?", f"{c} wants freshers", _tail(job)],
+            ["LOOKING FOR A JOB?", f"{c} is hiring", _tail(job)],
+            ["JOB ALERT!", f"{c} is hiring now", _tail(job)],
+            ["DON'T MISS THIS", f"{c} is hiring", _tail(job)]][v]
 
 def fit(text, max_w, sizes, fontf, d):
     for s in sizes:
@@ -143,15 +156,15 @@ def build_card(job, col, acc):
     d.rounded_rectangle([0, 0, cw - 1, h - 1], radius=44, fill=TH["card_bg"])
     x = 56; y = 56
     badge = job.get("badge", "NOW HIRING"); bfnt = P("Bold", 26); bw = d.textlength(badge, font=bfnt)
-    bcol = acc if TH["name"] != "vivid" else col
+    bcol = acc if TH["name"] in ("night", "paper") else col
     d.rounded_rectangle([x, y, x + bw + 44, y + 54], radius=27, fill=bcol)
     d.text((x + 22, y + 10), badge, font=bfnt, fill=INK if bcol == acc else WHITE); y += 54 + 20
     for ln in clines: d.text((x, y), ln, font=cf, fill=TH["card_ink"]); y += cf.size + 8
     y += 6
-    for ln in rlines: d.text((x, y), ln, font=rf, fill=col if TH["name"] == "vivid" else acc); y += rf.size + 14
+    for ln in rlines: d.text((x, y), ln, font=rf, fill=acc if TH["name"] in ("night", "paper") else col); y += rf.size + 14
     y += 30; d.line([x, y, cw - 56, y], fill=TH["divider"], width=2); y += 32
     for k, lab, vl in wrapped:
-        icon(d, k, x + 34, y + 40, col if TH["name"] == "vivid" else (INK if TH["name"] == "paper" else c_icon(col)))
+        icon(d, k, x + 34, y + 40, INK if TH["name"] == "paper" else (c_icon(col) if TH["name"] == "night" else col))
         d.text((x + 96, y), lab.upper(), font=lf, fill=TH["card_muted"]); y += 34
         for ln in vl: d.text((x + 96, y), ln, font=vf, fill=TH["card_ink"]); y += 48
         y += 30
@@ -177,7 +190,8 @@ T_ROWS = BEAT * 6            # rows start
 T_CTA  = BEAT * 13           # CTA slam
 IMPACTS = T_HOOK + [T_CARD, T_CTA]
 
-def render(job, idx, stem=None, theme="vivid"):
+def render(job, idx, stem=None, theme="vivid", hook=0):
+    HOOK_VARIANT[0] = hook
     name, c1, c2, acc = PAGES[job["page"]]
     g1, g2 = set_theme(theme, c1, c2)
     base = gradient(g1, g2); col = c1

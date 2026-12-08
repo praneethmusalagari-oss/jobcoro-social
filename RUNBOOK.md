@@ -1,7 +1,7 @@
 # Daily Jobcoro reel run (for Claude)
 
-Goal: every day, 2 job reels per connected Instagram page, scheduled in Buffer
-for 13:00 and 19:00 IST. Keep the run lean: few searches, one render batch.
+Goal: every day, 3 job reels per connected Instagram page, scheduled in Buffer
+for 09:00, 13:30 and 19:00 IST. Keep the run lean: few searches, one render batch.
 
 Buffer organization: "My organization" (id 6b16fac4cb5b13b5549c511f), timezone Asia/Kolkata.
 Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/pages.json.
@@ -15,13 +15,13 @@ Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/p
 3. Find fresh fresher jobs (max ~4 web calls):
    - WebFetch https://freshershunt.in/off-campus-drive-jobs/ and ask for every job with
      company, role, location, experience/batch, salary, last date and the official apply link.
-   - If a category is thin, 1-2 WebSearch calls (e.g. "BPO non voice freshers hiring <month year>",
+   - If a category is thin, 2-3 WebSearch calls (e.g. "BPO non voice freshers hiring <month year>",
      "graduate engineer trainee mechanical freshers <month year>").
    - Only use jobs that have an official company careers/ATS link and are 0-2 years / fresher.
    - CHECK EVERY APPLY LINK before using it: WebFetch it and skip the job if the page says it doesn't exist,
      is no longer available, is closed, or shows only a generic careers page. Prefer jobs posted in the last 3 days.
    - Skip anything already in reels/posted.txt (company + role).
-4. Assign 2 jobs to each page in tools/channels.json, matching the page topic:
+4. Assign 3 jobs to each page in tools/channels.json, matching the page topic:
    itfresher.jobs = software/IT; offcampus.jobs.india = off-campus drives / big brands;
    fresherjobs.daily = any; freshers.hiringnow = any; graduatejobs.hub = graduate / management
    trainee / finance; nonit.fresherjobs = accounts, HR, sales, ops; bpo.fresherjobs = BPO,
