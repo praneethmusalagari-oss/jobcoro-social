@@ -12,3 +12,24 @@
 2026-12-08 | nonit.fresherjobs | Meesho | Trainee - Recruitment Coordinator | https://jobs.lever.co/meesho/4699e2bb-8067-46dd-8be7-e8f94e5b476c
 2026-12-08 | bpo.fresherjobs | EXL | Executive - Backend Operations | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/18530
 2026-12-08 | bpo.fresherjobs | NTT | Service Desk Engineer L1 | https://nttlimited.wd3.myworkdayjobs.com/NTT_Careers/job/Mumbai-India/Service-Desk-L1_R-153143
+2026-12-09 | itfresher.jobs | American Chase | Associate System Engineer | https://americanchase.keka.com/careers/jobdetails/172624
+2026-12-09 | itfresher.jobs | UniAthena | Junior Software Test Engineer | https://uniathena.keka.com/careers/jobdetails/98891
+2026-12-09 | itfresher.jobs | Crowe | Azure Administrator Apprentice | https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Hyderabad-Telangana-India/Azure-Administrator-Apprentice_R-52660-1
+2026-12-09 | offcampus.jobs.india | Oracle | Billing Analyst - NetSuite | https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/352830
+2026-12-09 | offcampus.jobs.india | Deutsche Bank | Apprentice - Domestic Payments | https://db.wd3.myworkdayjobs.com/DBWebsite/job/Pune---Business-Bay/Apprentice-Hiring-for-2026--2027_R0448345
+2026-12-09 | offcampus.jobs.india | KPMG Global Services | Analyst - Marketing Operations | https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052532
+2026-12-09 | fresherjobs.daily | Accenture | Record to Report Ops New Associate | https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Chennai/Record-to-Report-Ops-New-Associate_AIOC-S01676584-1
+2026-12-09 | fresherjobs.daily | Accenture | Procurement Practice New Associate | https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Bengaluru/Procurement-Practice-New-Associate_AIOC-S01676590-1
+2026-12-09 | fresherjobs.daily | Nokia | Order Management Coordinator | https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/42289
+2026-12-09 | freshers.hiringnow | EXL | Associate - Business Analyst | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/20016
+2026-12-09 | freshers.hiringnow | RZR Global | Associate Analyst | https://job-boards.greenhouse.io/rzr/jobs/4383242009
+2026-12-09 | freshers.hiringnow | Technobotix | Graduate Engineer Trainee - Mechanical | https://technobotix.zohorecruit.in/jobs/Careers/156159000002115213
+2026-12-09 | graduatejobs.hub | Zeeco | Management Trainee - CA | https://jobs.lever.co/zeeco/a3a549e6-9c58-4dac-beba-3d34594de473
+2026-12-09 | graduatejobs.hub | Eurofins | Trainee - Finance | https://jobs.smartrecruiters.com/Eurofins/744000165005869-trainee-finance-
+2026-12-09 | graduatejobs.hub | KPMG Global Services | Associate 1 - Financial Due Diligence | https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30046097
+2026-12-09 | nonit.fresherjobs | EXL | Executive - Accounts Payable | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/23081
+2026-12-09 | nonit.fresherjobs | Smiths Detection | HR Trainee | https://jobs.smartrecruiters.com/SmithsGroup2/744000165205799
+2026-12-09 | nonit.fresherjobs | McDermott | Associate Accounts Payable Admin | https://edsv.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26004543
+2026-12-09 | bpo.fresherjobs | EXL | Executive - Operations (Claims) | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/23270
+2026-12-09 | bpo.fresherjobs | Carrier | Collections Analyst | https://carrier.wd5.myworkdayjobs.com/jobs/job/Building-No-12D-Floor-5-Raheja-Mindspace-Cyberabad-Madhapur-Hyderabad---500081-Telangana-India/Collections---Analyst_30221602
+2026-12-09 | bpo.fresherjobs | EXL | Executive - Accounts Receivable | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/22505
