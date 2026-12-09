@@ -33,3 +33,7 @@
 2026-12-09 | bpo.fresherjobs | EXL | Executive - Operations (Claims) | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/23270
 2026-12-09 | bpo.fresherjobs | Carrier | Collections Analyst | https://carrier.wd5.myworkdayjobs.com/jobs/job/Building-No-12D-Floor-5-Raheja-Mindspace-Cyberabad-Madhapur-Hyderabad---500081-Telangana-India/Collections---Analyst_30221602
 2026-12-09 | bpo.fresherjobs | EXL | Executive - Accounts Receivable | https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/22505
+2026-12-09 | workfromhome.jobs.in | Amazon | Selling Partner Support Associate | https://www.amazon.jobs/en/search?base_query=Selling+Partner+Support+Associate&loc_query=India
+2026-12-09 | engineering.fresherjobs | Eaton | Associate Engineer - Mechanical | https://eaton.eightfold.ai/careers/job/687240606583?domain=eaton.com
+2026-12-09 | engineering.fresherjobs | AtkinsRéalis | Apprentice - Rail Track Design (Civil) | https://slihrms.wd3.myworkdayjobs.com/Careers/job/INGurgaonDLF-Cyber-City/Apprentice_R-172755-1
+2026-12-09 | firstjob.alerts | Eaton | Associate Engineer - Mechanical (VAVE) | https://eaton.eightfold.ai/careers/job/687240555732?domain=eaton.com
