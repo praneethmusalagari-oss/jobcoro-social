@@ -230,7 +230,7 @@ def render(job, idx, stem=None, theme=None, hook=0):
     if theme == "paper": styles = [(c1, WHITE), (INK, WHITE), (c1, WHITE)]
     arrow = c1 if theme == "paper" else acc
     stem = stem or f"{job['page'].replace('.', '-')}-reel-{idx}"
-    wav = f"{TMP}/{stem}.wav"; music(wav, sum(map(ord, stem)))
+    wav = f"{TMP}/{stem}.wav"; music(wav, sum(map(ord, stem)), ps.get("music"))
     out = f"{OUT}/{stem}.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast",
@@ -310,54 +310,145 @@ def render(job, idx, stem=None, theme=None, hook=0):
     p.stdin.close(); p.wait()
     return os.path.basename(out)
 
-def music(path, seed):
-    """Smooth lo-fi bed: warm electric-piano chords, soft bass, gentle half-time drums.
-    Tempo is half of the animation tempo so visual pulses still land on the beat."""
-    sr = 44100; n = sr * DUR; tt = np.arange(n) / sr
+def music(path, seed, style=None):
+    """High-energy track, 124 bpm, synced to the animation.
+    Build-up with hits on the hook slams + riser, DROP on the card slam (beat 5),
+    second lift on the CTA slam (beat 13). 3 styles rotate: house, phonk, edm."""
+    sr = 44100; n = int(sr * DUR); tt = np.arange(n) / sr
     rng = np.random.default_rng(seed)
-    out = np.zeros(n)
-    def add(s, sig):
-        s = int(s); L = max(0, min(len(sig), n - s))
-        if L > 0: out[s:s + L] += sig[:L]
-    mb = BEAT * 2                      # music beat (~62 bpm)
-    keys = [
-        [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]],   # Fmaj7 Em7 Dm7 Cmaj7
-        [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]],   # Am7 Fmaj7 Cmaj7 G7
-        [[50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59], [45, 48, 52, 55]],   # Dm7 G7 Cmaj7 Am7
-    ]
-    prog = keys[seed % len(keys)]
-    bar = mb * 2                       # two music beats per chord
-    def epiano(f, L):
-        t = np.arange(L) / sr
-        env = (1 - np.exp(-t * 60)) * np.exp(-t * 1.1)
-        trem = 1 + 0.06 * np.sin(2 * np.pi * 4.5 * t)
-        tone = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 3) \
-               + 0.5 * np.sin(2 * np.pi * f * 1.003 * t)
-        return tone * env * trem
-    for ci in range(int(DUR / bar) + 1):
-        ch = prog[ci % 4]; st = ci * bar
-        for k, m in enumerate(ch):                     # slightly strummed chord
-            add((st + k * 0.025) * sr, 0.055 * epiano(440 * 2 ** ((m - 69) / 12), int(bar * 1.3 * sr)))
-        fb = 440 * 2 ** ((ch[0] - 24 - 69) / 12)       # round bass
-        tb = np.arange(int(bar * sr)) / sr
-        add(st * sr, 0.13 * np.sin(2 * np.pi * fb * tb) * (1 - np.exp(-tb * 40)) * np.exp(-tb * 0.8))
-        # little melody note on the off-beat
-        m2 = ch[(ci + 2) % 4] + 12; tm = np.arange(int(0.9 * sr)) / sr
-        add((st + mb * 1.5) * sr, 0.03 * np.sin(2 * np.pi * 440 * 2 ** ((m2 - 69) / 12) * tm) * np.exp(-tm * 2.5))
-    for b in range(int(DUR / mb) + 1):                 # soft kick on 1, rim/snap on 2, brushed hats
-        t0 = b * mb; tk = np.arange(int(0.35 * sr)) / sr
-        if b % 2 == 0:
-            add(t0 * sr, 0.32 * np.sin(2 * np.pi * (45 + 50 * np.exp(-tk * 25)) * tk) * np.exp(-tk * 9))
-        else:
-            nz = rng.standard_normal(5000); nz = np.convolve(nz, np.ones(6) / 6, "same")
-            add(t0 * sr, 0.07 * nz * np.exp(-np.arange(5000) / 700))
-        for h in (0.5,):
-            hz = rng.standard_normal(2500); hz = hz - np.convolve(hz, np.ones(4) / 4, "same")
-            add((t0 + mb * h) * sr, 0.025 * hz * np.exp(-np.arange(2500) / 400))
-    # warm it up: gentle low-pass + soft vinyl noise
-    k = np.ones(5) / 5; out = np.convolve(out, k, "same")
-    out += 0.004 * np.convolve(rng.standard_normal(n), np.ones(20) / 20, "same")
-    out *= np.minimum(1, tt / 0.4) * np.minimum(1, (DUR - tt) / 1.0)
-    out = (out / (np.max(np.abs(out)) + 1e-9) * 0.62 * 32767).astype(np.int16)
+    style = style or ["house", "phonk", "edm"][seed % 3]
+    L = np.zeros(n); R = np.zeros(n)
+    def add(s, sig, pan=0.0, g=1.0):
+        s = int(s)
+        if s >= n: return
+        sig = sig[:n - s] * g
+        L[s:s + len(sig)] += sig * (1 - max(0, pan)); R[s:s + len(sig)] += sig * (1 + min(0, pan))
+    B = BEAT; DROP = 5 * B; CTA = 13 * B
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    progs = {
+        "house": [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]],   # Am F C G
+        "phonk": [[50, 53, 57], [50, 53, 57], [46, 50, 53], [45, 49, 52]],   # Dm Dm Bb A
+        "edm":   [[53, 57, 60], [55, 59, 62], [57, 60, 64], [52, 55, 59]],   # F G Am Em
+    }
+    prog = progs[style]
+    shift = rng.integers(-2, 3)
+    prog = [[m + shift for m in c] for c in prog]
+    # ---------- instruments ----------
+    def kick(g=1.0, punch=1.0):
+        t = np.arange(int(0.45 * sr)) / sr
+        f = 48 + 160 * punch * np.exp(-t * 32)
+        ph = 2 * np.pi * np.cumsum(f) / sr
+        body = np.tanh(2.2 * np.sin(ph)) * np.exp(-t * 7)
+        click = rng.standard_normal(len(t)) * np.exp(-t * 400) * 0.25
+        return g * (body + click)
+    def clap():
+        t = np.arange(int(0.25 * sr)) / sr
+        nz = rng.standard_normal(len(t)); nz -= np.convolve(nz, np.ones(8) / 8, "same")
+        env = sum(np.exp(-np.maximum(t - d, 0) * 60) * (t >= d) for d in (0, 0.011, 0.022)) / 3 + np.exp(-t * 18) * 0.6
+        return nz * env
+    def snare():
+        t = np.arange(int(0.22 * sr)) / sr
+        nz = rng.standard_normal(len(t)); nz -= np.convolve(nz, np.ones(4) / 4, "same")
+        return 0.7 * nz * np.exp(-t * 22) + 0.5 * np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30)
+    def hat(open_=False):
+        T = 0.18 if open_ else 0.05
+        t = np.arange(int(T * sr)) / sr
+        nz = rng.standard_normal(len(t)); nz -= np.convolve(nz, np.ones(3) / 3, "same")
+        return nz * np.exp(-t * (14 if open_ else 90))
+    def saw(f, T, det=(-0.12, 0, 0.12)):
+        t = np.arange(int(T * sr)) / sr; s = np.zeros(len(t))
+        for d in det:
+            ff = f * 2 ** (d / 12); s += 2 * ((t * ff + rng.random()) % 1) - 1
+        return s / len(det)
+    def lp(x, k):          # cheap low-pass
+        k = max(1, int(k)); return np.convolve(x, np.ones(k) / k, "same")
+    def cowbell(f, T=0.22):
+        t = np.arange(int(T * sr)) / sr
+        s = np.sign(np.sin(2 * np.pi * f * t)) + np.sign(np.sin(2 * np.pi * f * 1.48 * t))
+        return lp(s, 3) * np.exp(-t * 14)
+    def pluck(f, T=0.28):
+        t = np.arange(int(T * sr)) / sr
+        return (saw(f, T, (-0.08, 0.08)) * 0.6 + np.sin(2 * np.pi * f * t)) * np.exp(-t * 11)
+    def b808(f0, f1, T):
+        t = np.arange(int(T * sr)) / sr
+        f = f1 + (f0 - f1) * np.exp(-t * 18)
+        return np.tanh(2.5 * np.sin(2 * np.pi * np.cumsum(f) / sr)) * np.minimum(1, (T - t) / 0.03)
+    # ---------- arrangement ----------
+    nb = int(DUR / B) + 2
+    # sidechain envelope (pump) from beat 5
+    side = np.ones(n)
+    for b in range(5, nb):
+        s = int(b * B * sr); e = min(n, s + int(0.32 * sr))
+        if s < n: side[s:e] = 1 - 0.75 * np.exp(-np.arange(e - s) / sr * 11)
+    pad = np.zeros(n)
+    # build-up (beats 0-5): impact hits on hook slams, filtered chords, riser, snare roll
+    for hb in (0.3, 1.3, 2.3):
+        add(hb * B * sr, kick(1.2, 1.4)); add(hb * B * sr, clap(), g=0.5)
+        imp = np.arange(int(0.6 * sr)) / sr
+        add(hb * B * sr, np.sin(2 * np.pi * 55 * imp) * np.exp(-imp * 4), g=0.5)
+    for b in range(0, 5):                      # filtered chord stabs in intro
+        ch = prog[0 if b < 3 else 1]
+        st = sum(saw(hz(m), B * 0.9) for m in ch) / 3
+        add(b * B * sr, lp(st, 30) * np.exp(-np.arange(len(st)) / sr * 3), g=0.22)
+    rs = int(3 * B * sr); re_ = int(DROP * sr)            # riser + snare roll into drop
+    t = np.arange(re_ - rs) / sr
+    nz = rng.standard_normal(len(t)); nz -= np.convolve(nz, np.ones(10) / 10, "same")
+    add(rs, nz * (t / t[-1]) ** 2, g=0.28)
+    sweep = np.sin(2 * np.pi * np.cumsum(200 + 1400 * (t / t[-1]) ** 2) / sr)
+    add(rs, sweep * (t / t[-1]) ** 2, g=0.12)
+    for i in range(16):                        # 16th snare roll accelerating volume
+        add((3 * B + i * B / 8) * sr, snare(), g=0.12 + 0.35 * i / 15)
+    add(DROP * sr - 0.15 * sr, np.zeros(1))    # tiny gap feel
+    # crash on drop & CTA
+    for c in (DROP, CTA):
+        tc = np.arange(int(1.6 * sr)) / sr
+        nz = rng.standard_normal(len(tc)); nz -= np.convolve(nz, np.ones(2) / 2, "same")
+        add(c * sr, nz * np.exp(-tc * 2.5), g=0.22, pan=-0.2)
+        add(c * sr, nz[::-1][:len(tc)] * np.exp(-tc * 2.5), g=0.22, pan=0.2)
+    # DROP section
+    for b in range(5, nb):
+        t0 = b * B; bar = (b - 5) // 4; ch = prog[bar % 4]; root = ch[0] - 24
+        energy = 1.15 if b >= 13 else 1.0
+        add(t0 * sr, kick(1.25 * energy))
+        if style != "phonk" or b % 2 == 0: pass
+        if b % 2 == 0: add(t0 * sr, clap() if style != "edm" else snare(), g=0.55)
+        for q in range(4):                     # hats
+            add((t0 + q * B / 4) * sr, hat(open_=(q == 2 and style == "house")), g=0.10 if q % 2 else 0.06,
+                pan=0.3 if q % 2 else -0.3)
+        if style == "house":                   # rolling off-beat bass + chord stabs
+            bs = saw(hz(root + 12), B * 0.4, (0,)); bs = lp(bs, 12) * np.exp(-np.arange(len(bs)) / sr * 6)
+            add((t0 + B / 2) * sr, np.tanh(3 * bs), g=0.45)
+            st = sum(saw(hz(m + 12), B * 0.35) for m in ch) / 3
+            add((t0 + B / 2) * sr, lp(st, 4) * np.exp(-np.arange(len(st)) / sr * 9), g=0.30, pan=0.15)
+        elif style == "phonk":                 # 808 slides + cowbell melody
+            if b % 2 == 0:
+                add(t0 * sr, b808(hz(root + 7), hz(root), B * 1.9), g=0.55)
+            mel = [ch[2] + 12, ch[1] + 12, ch[2] + 12, ch[0] + 24, ch[2] + 12, ch[1] + 12, ch[0] + 12, ch[1] + 12]
+            for q in range(2):
+                add((t0 + q * B / 2) * sr, cowbell(hz(mel[(b * 2 + q) % 8])), g=0.20, pan=0.1)
+        else:                                  # edm: big supersaw chords (pumped) + bass
+            if (b - 5) % 2 == 0:
+                for m in ch:
+                    s = saw(hz(m + 12), B * 2, (-0.2, -0.07, 0.07, 0.2))
+                    i0 = int(t0 * sr)
+                    if i0 < n:
+                        seg = lp(s, 3)[:n - i0]; pad[i0:i0 + len(seg)] += seg * 0.11
+            bs = saw(hz(root + 12), B * 0.9, (0, 0.1)); add(t0 * sr, lp(np.tanh(2 * bs), 10), g=0.35)
+        # catchy lead hook (all styles): 8th-note arp across the chord
+        if style != "phonk":
+            arp = [ch[0], ch[2], ch[1] + 12, ch[2], ch[0] + 12, ch[2], ch[1] + 12, ch[2] + 12]
+            for q in range(2):
+                add((t0 + q * B / 2) * sr, pluck(hz(arp[(b * 2 + q) % 8] + 12)), g=0.16 * energy,
+                    pan=-0.25 if q else 0.25)
+    pad *= side
+    L += pad * 0.9; R += pad * 1.1
+    # pump non-drum melodic elements lightly by applying sidechain to whole mix gently after drop
+    mixL = L * (0.75 + 0.25 * side); mixR = R * (0.75 + 0.25 * side)
+    dyn = np.where(tt < 3 * B, 0.62, np.where(tt < DROP, 0.62 + 0.3 * (tt - 3 * B) / (2 * B), 1.0))
+    fade = dyn * np.minimum(1, tt / 0.05) * np.minimum(1, (DUR - tt) / 0.6)
+    st = np.stack([mixL * fade, mixR * fade], 1)
+    st = np.tanh(st / (np.max(np.abs(st)) + 1e-9) * 1.6)          # glue + loudness
+    st = (st / np.max(np.abs(st)) * 0.92 * 32767).astype(np.int16)
     with wave.open(path, "w") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes())
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(st.tobytes())
+    return style
