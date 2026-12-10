@@ -188,7 +188,8 @@ def build_card(job, col, acc):
 
 def cta_bubble(acc, col):
     f = ARC(50); tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    t1 = STYLE["cta"]; t2 = "We'll DM you the apply link"
+    t1 = "FOLLOW + " + STYLE["cta"]; t2 = "Apply link is DMed to followers only"
+    while tmp.textlength(t1, font=f) > SAFE_R - SAFE_L - 90: f = ARC(f.size - 2)
     w = int(max(tmp.textlength(t1, font=f), tmp.textlength(t2, font=P("Medium", 32))) + 90)
     h = 170
     b = Image.new("RGBA", (w, h + 34), (0, 0, 0, 0)); d = ImageDraw.Draw(b)

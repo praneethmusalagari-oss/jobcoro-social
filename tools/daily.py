@@ -28,7 +28,7 @@ def caption(j, p):
     lines = [f"{j['company']} is hiring: {j['role']} 🚀", "", f"📍 {j['location']}", f"🎓 {j['eligibility']}"]
     if j.get("salary"): lines.append(f"💰 {j['salary']}")
     if j.get("last_date"): lines.append(f"⏰ Last date: {j['last_date']}")
-    lines += ["", "👉 Comment JOB and we'll DM you the apply link.", "Free to apply. Never pay anyone for a job.",
+    lines += ["", f"👉 Follow @{j['page']} and comment JOB. The apply link is DMed to followers only.", "Free to apply. Never pay anyone for a job.",
               "", "Follow for daily verified fresher jobs.", "", p["tags"]]
     return "\n".join(lines)
 
