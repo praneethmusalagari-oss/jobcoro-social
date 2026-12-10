@@ -12,11 +12,17 @@ Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/p
    access push), shallow clone to /home/claude/jobcoro-social. `pip install pillow numpy
    --break-system-packages` if missing; ffmpeg must exist.
 2. Today's date in IST = DATE (YYYY-MM-DD). If reels/DATE/posts.json already exists, today is already done: stop and report "already scheduled".
-3. Find fresh fresher jobs (max ~4 web calls):
+3. Find fresh fresher jobs. Target = 3 jobs x every page in tools/channels.json (10 pages = 30 jobs).
    - WebFetch https://freshershunt.in/off-campus-drive-jobs/ and ask for every job with
      company, role, location, experience/batch, salary, last date and the official apply link.
-   - If a category is thin, 2-3 WebSearch calls (e.g. "BPO non voice freshers hiring <month year>",
-     "graduate engineer trainee mechanical freshers <month year>").
+   - Then keep searching until EVERY page has 3 jobs (up to ~12 more WebSearch/WebFetch calls), one search per
+     thin page, e.g. "BPO non voice freshers hiring <month year>", "work from home freshers hiring <month year>",
+     "graduate engineer trainee mechanical freshers <month year>", "freshers hiring site:careers.<company>.com".
+     Other good lists: freshersnow / fresherslive / company careers pages (Accenture, TCS, Infosys, Wipro, Cognizant,
+     Capgemini, Deloitte, EY, KPMG, EXL, Genpact, Concentrix, Amazon, Flipkart).
+   - Pages also cover: workfromhome.jobs.in = remote/WFH roles; engineering.fresherjobs = core engineering
+     (mech/civil/electrical/electronics); firstjob.alerts = any entry-level role.
+   - Only stop with fewer than 3 for a page if nothing valid exists after searching; report which pages were short.
    - Only use jobs that have an official company careers/ATS link and are 0-2 years / fresher.
    - CHECK EVERY APPLY LINK before using it: WebFetch it and skip the job if the page says it doesn't exist,
      is no longer available, is closed, or shows only a generic careers page. Prefer jobs posted in the last 3 days.
