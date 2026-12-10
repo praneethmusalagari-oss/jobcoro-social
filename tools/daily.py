@@ -45,7 +45,8 @@ for j in jobs:
     stem = f"{h.replace('.', '-')}-{n}"
     f = R.render(dict(j), n, stem=stem, theme=theme, hook=day_no + pi * 2 + n)
     hh, mm = map(int, SLOTS[n - 1].split(":"))
-    due = f"{date}T{hh:02d}:{mm + 4 * pi:02d}:00+05:30"
+    h2, m2 = divmod(hh * 60 + mm + 4 * pi, 60)  # per-page stagger, rolls over the hour
+    due = f"{date}T{h2:02d}:{m2:02d}:00+05:30"
     posts.append({"page": h, "channelId": CHANNELS.get(h), "dueAt": due, "theme": theme,
                   "video": RAW + f"{date}/{f}", "text": caption(j, PAGES[h])})
     print(h, n, theme, f, flush=True)
