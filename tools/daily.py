@@ -43,12 +43,13 @@ def due_at(slot, pi):
     h2, m2 = divmod(hh * 60 + mm + 4 * pi, 60)  # per-page stagger, rolls over the hour
     return f"{date}T{h2:02d}:{m2:02d}:00+05:30"
 
-by_page = {}
+by_page, extra = {}, {}   # openings 1-3 become reels, 4-6 the swipe post
 for j in jobs:
     h = j["page"]
     if h not in PAGES: print("unknown page", h); continue
     n = count[h] = count.get(h, 0) + 1
-    if n > len(SLOTS): print("extra job skipped for", h); continue
+    if n > 2 * len(SLOTS): print("extra job skipped for", h); continue
+    if n > len(SLOTS): extra.setdefault(h, []).append(j); continue
     pi = order.index(h)
     theme = PAGES[h].get("style", {}).get("theme") or THEMES[(day_no + pi + n) % len(THEMES)]
     stem = f"{h.replace('.', '-')}-{n}"
@@ -57,7 +58,9 @@ for j in jobs:
     posts.append({"page": h, "type": "reel", "channelId": CHANNELS.get(h), "dueAt": due_at(SLOTS[n - 1], pi), "theme": theme,
                   "video": RAW + f"{date}/{f}", "text": caption(j, PAGES[h])})
     print(h, n, theme, f, flush=True)
-for h, js in by_page.items():
+for h, today in by_page.items():
+    js = extra.get(h, [])
+    if len(js) < 2: print("swipe repeats the reel openings (too few extra ones) for", h); js = today
     if len(js) < 2: print("no swipe post (fewer than 2 openings) for", h); continue
     files = swipe.render(h, PAGES[h], js, day_dir)
     posts.append({"page": h, "type": "carousel", "channelId": CHANNELS.get(h), "dueAt": due_at(SWIPE_SLOT, order.index(h)),

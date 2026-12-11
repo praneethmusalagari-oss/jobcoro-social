@@ -16,6 +16,9 @@ for d in days:
     for j in json.load(open(f)):
         if j.get("page") in by_page and j.get("apply"):
             by_page[j["page"]].append((d, j))
+for h in by_page:  # a repeated opening is listed once, under its newest day
+    seen = set()
+    by_page[h] = [x for x in by_page[h] if not (x[1]["apply"] in seen or seen.add(x[1]["apply"]))]
 for h in by_page: by_page[h].sort(key=lambda x: (x[0], not x[1].get('closed')), reverse=True)
 
 def esc(x): return html.escape(str(x or ""))
