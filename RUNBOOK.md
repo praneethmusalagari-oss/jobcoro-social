@@ -43,8 +43,8 @@ Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/p
 5. Write reels/DATE/jobs.json (list of {page, company, role, location, eligibility,
    salary?, last_date?, badge?, repeat?, apply}). For each page, list order matters: first 3 = reels (newest,
    strongest), next 3 = swipe post. Use badge "CLOSING SOON" if last date is within 3 days.
-6. Run `python3 tools/daily.py DATE` from the repo root. It renders the reels (rotating
-   vivid/night/paper styles) and swipe slides, and writes reels/DATE/posts.json.
+6. Run `python3 tools/daily.py DATE` from the repo root. It renders the reels and swipe slides (one theme per
+   page, tools/themes.py; music tools/beds.py), and writes reels/DATE/posts.json.
 6b. Run `python3 tools/build_pages.py` (updates the per-page 'Today's jobs' pages in docs/ with official apply links).
 7. Append "DATE | page | company | role | apply" lines to reels/posted.txt (skip entries marked repeat).
    Delete reel folders older than 14 days (keep jobs.json/posts.json files).

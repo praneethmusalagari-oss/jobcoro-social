@@ -2,68 +2,65 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts") + "/"
-def P(w, s): return ImageFont.truetype(F + f"Poppins-{w}.ttf", s)
-def A(s): return ImageFont.truetype(F + "ArchivoBlack-Regular.ttf", s)
+from PIL import Image, ImageDraw
+import premium as P
+
 W, H, M = 1080, 1350, 80
-INK, WHITE, GREY = (17, 24, 39), (255, 255, 255), (107, 114, 128)
-
-def _bg(c1, c2):
-    g = Image.new("RGB", (1, H))
-    for y in range(H): g.putpixel((0, y), tuple(int(c1[i] + (c2[i] - c1[i]) * y / H) for i in range(3)))
-    return g.resize((W, H))
-
-def _wrap(d, text, f, w):
-    out = [""]
-    for word in text.split():
-        c = (out[-1] + " " + word).strip()
-        if d.textlength(c, font=f) <= w or not out[-1]: out[-1] = c
-        else: out.append(word)
-    return out
-
-def _text(d, text, y, font, sizes, fill, x=M, w=W - 2 * M):
-    for s in sizes:
-        f = font(s); lines = _wrap(d, text, f, w)
-        if len(lines) <= 3 and all(d.textlength(l, font=f) <= w for l in lines): break
-    for line in lines:
-        d.text((x, y), line, font=f, fill=fill); y += int(s * 1.2)
-    return y
+CW = W - 2 * M
 
 def render(handle, page, jobs, out_dir):
-    """Write the slides and return their file names."""
-    c1, c2 = tuple(page["color1"]), tuple(page["color2"])
+    """Write the slides in the page's theme and return their file names."""
+    th = P.THEMES.get(handle, P.THEMES["offcampus.jobs.india"])
+    HEAD, BOLD, MED = P.face(th["head"], 0), P.face(th["body"], 1), P.face(th["body"], 2)
+    al, text, muted, accent, ink = th["align"], th["text"], th["muted"], th["accent"], th["card_ink"]
+    up = (lambda s: s.upper()) if th["upper"] else (lambda s: s)
+    light = sum(th["bg"][0]) > 400
+    base = P.backdrop(th).crop((0, 100, W, 100 + H))
+    base.alpha_composite(P.orb(th["glow"][0], 560, 80 if light else 130), (0, 0), (300, 200))
+    T = lambda s, f, size, **kw: P.block(s, f, size, w=CW, align=al, **kw)
     n, slides = len(jobs), []
     def new():
-        im = _bg(c1, c2); d = ImageDraw.Draw(im); slides.append(im)
-        # dark text shadow keeps the header readable on light gradients
-        for off, col in ((2, (0, 0, 0)), (0, WHITE)):
-            d.text((M + off, 70 + off), page["name"], font=P("Bold", 36), fill=col)
-            d.text((M + off, 118 + off), "@" + handle, font=P("Medium", 28), fill=col)
-        return d
-    d = new()
-    d.text((M, 300), str(n), font=A(300), fill=WHITE)
-    y = _text(d, "OPENINGS FOR FRESHERS", 690, A, [96, 84], WHITE)
-    _text(d, " · ".join(dict.fromkeys(j["company"] for j in jobs)), y + 30, lambda s: P("Bold", s), [48, 40], WHITE)
-    d.text((M, H - 150), "Swipe  →", font=A(52), fill=WHITE)
+        im = base.copy(); slides.append(im)
+        P.put(im, T("@" + handle, BOLD, 32, fill=muted, max_lines=1), M, 70)
+        return im
+    def stack(im, y, sprites):
+        for sp, gap in sprites:
+            P.put(im, sp, M, y); y += sp.height + gap
+        return y
+
+    im = new()
+    stack(im, 250, [(T(str(n), HEAD, 300, grad=accent, max_lines=1), 20),
+                    (T(up("openings for freshers"), HEAD, 92, fill=text, max_lines=3), 40),
+                    (T(" · ".join(dict.fromkeys(j["company"] for j in jobs)), BOLD, 44, fill=muted, max_lines=3), 0)])
+    P.put(im, T("Swipe  →", BOLD, 50, grad=accent, max_lines=1), M, H - 140)
+
     for i, j in enumerate(jobs, 1):
-        d = new()
-        d.rounded_rectangle([50, 220, W - 50, H - 150], radius=40, fill=WHITE)
-        x, w = 100, W - 200
-        d.text((x, 270), f"{i} of {n}", font=P("Bold", 32), fill=GREY)
-        y = _text(d, j["company"], 330, A, [84, 68], INK, x, w)
-        y = _text(d, j["role"], y + 20, A, [60, 52], INK, x, w) + 50
+        im = new()
+        im.alpha_composite(P.card(th, W - 100, H - 330, True), (50, 160))
+        x, w = 110, W - 220
+        def line(s, f, size, y, fill, gap, grad=None, lines=3):
+            sp = P.block(s, f, size, w=w, fill=fill, grad=grad, max_lines=lines, lead=1.2)
+            P.put(im, sp, x, y); return y + sp.height + gap
+        y = line(f"{i} of {n}", BOLD, 32, 205, th["label"], 24)
+        y = line(up(j["company"]), HEAD, 80, y, ink, 16, lines=2)
+        y = line(j["role"], BOLD, 56, y, ink, 50)
         rows = [("Location", j["location"]), ("Who can apply", j["eligibility"])]
         if j.get("salary"): rows.append(("Pay", j["salary"].replace("Rs", "₹")))
         if j.get("last_date"): rows.append(("Last date", j["last_date"]))
         for k, v in rows:
-            d.text((x, y), k.upper(), font=P("Bold", 28), fill=GREY)
-            y = _text(d, v, y + 44, lambda s: P("Medium", s), [44, 38], INK, x, w) + 30
-        d.rounded_rectangle([50, H - 125, W - 50, H - 35], radius=24, fill=INK)
-        cta = 'Comment "JOB" for the link · Save & share'
-        d.text(((W - d.textlength(cta, font=P("Bold", 34))) / 2, H - 103), cta, font=P("Bold", 34), fill=WHITE)
+            y = line(k.upper(), BOLD, 28, y, th["label"], 6)
+            y = line(v, MED, 42, y, ink, 34)
+        pill = P.grad_fill(W - 100, 100, accent)
+        mask = Image.new("L", pill.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, pill.width - 1, 99], radius=min(50, th["radius"] * 2), fill=255)
+        pill.putalpha(mask); im.alpha_composite(pill, (50, H - 140))
+        cta = P.block('Comment "JOB" for the link · Save & share', BOLD, 36, w=W - 160, max_lines=1,
+                      fill=th["pill_ink"], align="center")
+        P.put(im, cta, 80, H - 90 - cta.height / 2)
+
     stem, files = handle.replace(".", "-"), []
     for k, im in enumerate(slides, 1):
-        files.append(f"{stem}-swipe-{k}.jpg"); im.save(os.path.join(out_dir, files[-1]), quality=90)
+        files.append(f"{stem}-swipe-{k}.jpg"); im.convert("RGB").save(os.path.join(out_dir, files[-1]), quality=90)
     return files
 
 def caption(handle, page, jobs):

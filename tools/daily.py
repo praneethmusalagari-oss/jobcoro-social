@@ -13,15 +13,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.join(ROOT, "tools"))
 date = sys.argv[1]
 day_dir = os.path.join(ROOT, "reels", date)
-os.environ["REELS_DIR"] = day_dir
+os.environ["REELS_DIR"] = day_dir      # render_reels (imported by premium) reads these
 os.environ["TMP_DIR"] = "/tmp/reel-tmp"
-import render_reels as R
+import premium
 import swipe
 
 PAGES = json.load(open("pages.json"))
 CHANNELS = json.load(open("channels.json"))
 RAW = "https://raw.githubusercontent.com/praneethmusalagari-oss/jobcoro-social/main/reels/"
-THEMES = ["vivid", "night", "sunset", "paper", "ocean"]
 SLOTS = ["09:00", "13:30", "19:00"]
 SWIPE_SLOT = "16:00"
 day_no = datetime.date.fromisoformat(date).toordinal() if date[0].isdigit() else 0
@@ -51,9 +50,9 @@ for j in jobs:
     if n > 2 * len(SLOTS): print("extra job skipped for", h); continue
     if n > len(SLOTS): extra.setdefault(h, []).append(j); continue
     pi = order.index(h)
-    theme = PAGES[h].get("style", {}).get("theme") or THEMES[(day_no + pi + n) % len(THEMES)]
+    theme = premium.THEMES.get(h, premium.THEMES["offcampus.jobs.india"])["name"]
     stem = f"{h.replace('.', '-')}-{n}"
-    f = R.render(dict(j), n, stem=stem, theme=theme, hook=day_no + pi * 2 + n)
+    f = premium.render(dict(j), h, PAGES[h], stem, day_dir)
     by_page.setdefault(h, []).append(j)
     posts.append({"page": h, "type": "reel", "channelId": CHANNELS.get(h), "dueAt": due_at(SLOTS[n - 1], pi), "theme": theme,
                   "video": RAW + f"{date}/{f}", "text": caption(j, PAGES[h])})
