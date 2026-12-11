@@ -1,7 +1,8 @@
 # Daily Jobcoro reel run (for Claude)
 
-Goal: every day, 3 job reels per connected Instagram page, scheduled in Buffer
-for 09:00, 13:30 and 19:00 IST. Keep the run lean: few searches, one render batch.
+Goal: every day, per connected Instagram page, 3 job reels (09:00, 13:30, 19:00 IST) and
+1 swipe post of the same 3 openings (16:00 IST), all scheduled in Buffer. The swipe post
+reuses the reel jobs, so do not search for extra ones. Keep the run lean: few searches, one render batch.
 
 Buffer organization: "My organization" (id 6b16fac4cb5b13b5549c511f), timezone Asia/Kolkata.
 Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/pages.json.
@@ -36,13 +37,15 @@ Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/p
 5. Write reels/DATE/jobs.json (list of {page, company, role, location, eligibility,
    salary?, last_date?, badge?, apply}). Use badge "CLOSING SOON" if last date is within 3 days.
 6. Run `python3 tools/daily.py DATE` from the repo root. It renders the reels (rotating
-   vivid/night/paper styles) and writes reels/DATE/posts.json.
+   vivid/night/paper styles) and swipe slides, and writes reels/DATE/posts.json.
 6b. Run `python3 tools/build_pages.py` (updates the per-page 'Today's jobs' pages in docs/ with official apply links).
 7. Append "DATE | page | company | role | apply" lines to reels/posted.txt.
    Delete reel folders older than 14 days (keep jobs.json/posts.json files).
    Commit as "Jobcoro Social <praneethmusalagari@gmail.com>" and push to main.
-8. For every entry in posts.json with a channelId: Buffer create_post with
-   channelId, schedulingType automatic, mode customScheduled, dueAt, text,
-   assets [{video: {url}}], metadata {instagram: {type: reel, shouldShareToFeed: true}}.
-   If dueAt is already past, use mode addToQueue instead.
-9. Finish with a 3-line summary: how many reels scheduled, any page skipped, any error.
+8. For every entry in posts.json with a channelId, upload its media first: Buffer upload_asset
+   (organizationId, url) for the entry's "video", or for each URL in "images". Then create_post with
+   channelId, schedulingType automatic, mode customScheduled, dueAt, text, and:
+   - type reel: assets [{video: {id}}], metadata {instagram: {type: reel, shouldShareToFeed: true}}
+   - type carousel: assets [{image: {id}}, ...] in the listed order, metadata {instagram: {type: post, shouldShareToFeed: true}}
+   If dueAt is already past, use mode addToQueue instead. Schedule the reels first, then the swipe posts.
+9. Finish with a 3-line summary: how many reels and swipe posts scheduled, any page skipped, any error.

@@ -1,11 +1,11 @@
-"""Render one day's reels from jobs.json and write posts.json for Buffer scheduling.
+"""Render one day's reels and swipe posts from jobs.json and write posts.json for Buffer scheduling.
 
 Usage (from the repo root):
     python3 tools/daily.py 2026-12-09
 
 Input:  reels/<date>/jobs.json   - list of jobs, each with "page" (Instagram handle) and
         company, role, location, eligibility, [salary], [last_date], [badge], apply
-Output: reels/<date>/<handle>-<n>.mp4 and reels/<date>/posts.json
+Output: reels/<date>/<handle>-<n>.mp4, <handle>-swipe-<n>.jpg and reels/<date>/posts.json
 """
 import json, os, sys, datetime
 
@@ -16,12 +16,14 @@ day_dir = os.path.join(ROOT, "reels", date)
 os.environ["REELS_DIR"] = day_dir
 os.environ["TMP_DIR"] = "/tmp/reel-tmp"
 import render_reels as R
+import swipe
 
 PAGES = json.load(open("pages.json"))
 CHANNELS = json.load(open("channels.json"))
 RAW = "https://raw.githubusercontent.com/praneethmusalagari-oss/jobcoro-social/main/reels/"
 THEMES = ["vivid", "night", "sunset", "paper", "ocean"]
 SLOTS = ["09:00", "13:30", "19:00"]
+SWIPE_SLOT = "16:00"
 day_no = datetime.date.fromisoformat(date).toordinal() if date[0].isdigit() else 0
 
 def caption(j, p):
@@ -35,6 +37,13 @@ def caption(j, p):
 jobs = json.load(open(os.path.join(day_dir, "jobs.json")))
 order = list(PAGES)
 count, posts = {}, []
+
+def due_at(slot, pi):
+    hh, mm = map(int, slot.split(":"))
+    h2, m2 = divmod(hh * 60 + mm + 4 * pi, 60)  # per-page stagger, rolls over the hour
+    return f"{date}T{h2:02d}:{m2:02d}:00+05:30"
+
+by_page = {}
 for j in jobs:
     h = j["page"]
     if h not in PAGES: print("unknown page", h); continue
@@ -44,11 +53,15 @@ for j in jobs:
     theme = PAGES[h].get("style", {}).get("theme") or THEMES[(day_no + pi + n) % len(THEMES)]
     stem = f"{h.replace('.', '-')}-{n}"
     f = R.render(dict(j), n, stem=stem, theme=theme, hook=day_no + pi * 2 + n)
-    hh, mm = map(int, SLOTS[n - 1].split(":"))
-    h2, m2 = divmod(hh * 60 + mm + 4 * pi, 60)  # per-page stagger, rolls over the hour
-    due = f"{date}T{h2:02d}:{m2:02d}:00+05:30"
-    posts.append({"page": h, "channelId": CHANNELS.get(h), "dueAt": due, "theme": theme,
+    by_page.setdefault(h, []).append(j)
+    posts.append({"page": h, "type": "reel", "channelId": CHANNELS.get(h), "dueAt": due_at(SLOTS[n - 1], pi), "theme": theme,
                   "video": RAW + f"{date}/{f}", "text": caption(j, PAGES[h])})
     print(h, n, theme, f, flush=True)
+for h, js in by_page.items():
+    if len(js) < 2: print("no swipe post (fewer than 2 openings) for", h); continue
+    files = swipe.render(h, PAGES[h], js, day_dir)
+    posts.append({"page": h, "type": "carousel", "channelId": CHANNELS.get(h), "dueAt": due_at(SWIPE_SLOT, order.index(h)),
+                  "images": [RAW + f"{date}/{f}" for f in files], "text": swipe.caption(h, PAGES[h], js)})
+    print(h, "swipe", len(files), "slides", flush=True)
 json.dump(posts, open(os.path.join(day_dir, "posts.json"), "w"), indent=1, ensure_ascii=False)
 print("posts:", len(posts), "| without Buffer channel:", [p["page"] for p in posts if not p["channelId"]])
