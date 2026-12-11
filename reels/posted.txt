@@ -58,3 +58,33 @@
 2026-12-10 | engineering.fresherjobs | Energy Exemplar | Associate Energy Analyst (Support) | https://job-boards.greenhouse.io/energyexemplarllc/jobs/5395165008
 2026-12-10 | engineering.fresherjobs | Fictiv | Associate Sales Support Specialist | https://job-boards.greenhouse.io/fictiv/jobs/8640000002
 2026-12-10 | firstjob.alerts | Hevo Data | Associate SDE Intern | https://jobs.lever.co/hevodata/993a3ed3-3014-432f-b0f4-28d300d58d9a
+2026-12-11 | itfresher.jobs | Hevo Data | SDE I | https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a
+2026-12-11 | offcampus.jobs.india | Amazon | Software Dev Engineer I | https://amazon.jobs/en/jobs/10611128/software-dev-engineer-i-amazon-university-talent-acquisition
+2026-12-11 | fresherjobs.daily | CloudSEK | Machine Learning Intern | https://job-boards.greenhouse.io/cloudsek/jobs/5742545004
+2026-12-11 | freshers.hiringnow | CloudSEK | Security Analyst Intern | https://job-boards.greenhouse.io/cloudsek/jobs/5473853004
+2026-12-11 | graduatejobs.hub | Citi | KYC Operations Analyst | https://jobs.citi.com/job/pune/kyc-operations-analyst/287/103676755072
+2026-12-11 | nonit.fresherjobs | Paytm | Health Insurance Sales Associate | https://jobs.lever.co/paytm/021ee805-1a37-48a6-9a01-3e129ae03c3a
+2026-12-11 | bpo.fresherjobs | Amazon | Customer Service Associate | https://www.amazon.jobs/en/jobs/SF260123206/customer-service-associate-delhi-india
+2026-12-11 | workfromhome.jobs.in | Amazon | Associate, ML Data Operations | https://amazon.jobs/en/jobs/10611254/associate-ml-data-operations-go-ai-operations
+2026-12-11 | engineering.fresherjobs | Coperion | Graduate Engineer Trainee | https://hillenbrand.wd3.myworkdayjobs.com/en-US/Global/job/Graduate-Engineer-Trainee_R-8779
+2026-12-11 | firstjob.alerts | Instawork | Quality Check Intern - Hardware | https://job-boards.greenhouse.io/instawork/jobs/4712960006
+2026-12-11 | itfresher.jobs | CloudSEK | SDE Backend Intern | https://job-boards.greenhouse.io/cloudsek/jobs/5766402004
+2026-12-11 | offcampus.jobs.india | CloudSEK | SDE Intern - Frontend | https://job-boards.greenhouse.io/cloudsek/jobs/6200261004
+2026-12-11 | fresherjobs.daily | Paytm | Associate - Affiliate Marketing | https://jobs.lever.co/paytm/dbf7f79d-64f8-415f-b0d3-178a39a0b7e0
+2026-12-11 | freshers.hiringnow | Instawork | Operations Management Intern | https://job-boards.greenhouse.io/instawork/jobs/4618554006
+2026-12-11 | graduatejobs.hub | Eurofins | HR Trainee | https://jobs.smartrecruiters.com/Eurofins/744000166403569-hr-trainee-recruitment-hr-operations
+2026-12-11 | nonit.fresherjobs | Instawork | HR Telecalling Intern | https://job-boards.greenhouse.io/instawork/jobs/4686783006
+2026-12-11 | bpo.fresherjobs | Genpact | Process Associate - Customer Care | https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/job/Process-Associate--Customer-Care_HMS066063
+2026-12-11 | workfromhome.jobs.in | Fresh Prints | LinkedIn Recruitment Internship | https://job-boards.greenhouse.io/freshprints/jobs/6107821004
+2026-12-11 | engineering.fresherjobs | Gsource Technologies | Civil Engineer Fresher (CAD) | https://gsourcedata.zohorecruit.in/jobs/Careers/60257000004545666/Freshers-BE-Civil-Graduates-with-excellent-CAD-Software-Proficiency
+2026-12-11 | firstjob.alerts | Instawork | IT Intern - Tech Support Operations | https://job-boards.greenhouse.io/instawork/jobs/4646670006
+2026-12-11 | itfresher.jobs | Eurofins | Jr Financial Systems Support Engineer | https://jobs.smartrecruiters.com/Eurofins/744000161242645-it-product-support
+2026-12-11 | offcampus.jobs.india | Amazon | IT Support Associate | https://www.amazon.jobs/en/jobs/10438685/it-support-associate
+2026-12-11 | fresherjobs.daily | Instawork | Trainer Intern | https://job-boards.greenhouse.io/instawork/jobs/4651150006
+2026-12-11 | freshers.hiringnow | Eurofins | Intern | https://jobs.smartrecruiters.com/Eurofins/744000119525837-intern
+2026-12-11 | graduatejobs.hub | Sprinto | Revenue & Operations Intern | https://jobs.lever.co/Sprinto/856517f8-cc53-4d48-a5aa-137734e61489
+2026-12-11 | nonit.fresherjobs | CloudSEK | Intern - Human Resources | https://job-boards.greenhouse.io/cloudsek/jobs/5620573004
+2026-12-11 | bpo.fresherjobs | Paytm | Merchant Helpdesk Associate | https://jobs.lever.co/paytm/0535c6f3-e887-41e9-8649-451a38463ad3
+2026-12-11 | workfromhome.jobs.in | Fresh Prints | Junior HR Associate | https://job-boards.greenhouse.io/freshprints/jobs/6126731004
+2026-12-11 | engineering.fresherjobs | Instawork | Hardware Intern - Robotics & AI | https://job-boards.greenhouse.io/instawork/jobs/4706444006
+2026-12-11 | firstjob.alerts | Citi | Securities & Derivatives Analyst 1 | https://jobs.citi.com/job/pune/securities-and-derivatives-analyst-1-c09-pune/287/102030149168
