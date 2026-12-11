@@ -207,7 +207,34 @@ T_ROWS = BEAT * 6            # rows start
 T_CTA  = BEAT * 13           # CTA slam
 IMPACTS = T_HOOK + [T_CARD, T_CTA]
 
-def render(job, idx, stem=None, theme=None, hook=0):
+def direct_hook(job, styles):
+    """Opening B: role, company and the key fact, all readable from the first frame."""
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    max_w = SAFE_R - SAFE_L - 60
+    def block(text, sizes, fontf, style):
+        f, lines = fit(text, max_w, sizes, fontf, d)
+        while max(d.textlength(l, font=f) for l in lines) > max_w: f = fontf(f.size - 4)
+        if len(lines) == 2:  # balance the two lines so a single word is never left on its own
+            w = text.split()
+            lines = min(([" ".join(w[:i]), " ".join(w[i:])] for i in range(1, len(w))),
+                        key=lambda ls: max(d.textlength(l, font=f) for l in ls))
+        return [(l, f, style) for l in lines]
+    pay = job.get("salary", "").replace("Rs", "₹")
+    groups = [block(job.get("badge", "NOW HIRING"), [48], ARC, styles[0]),
+              block(job["role"].upper(), [128, 112, 100, 88], ARC, styles[1]),
+              block("at " + job["company"], [76, 68, 60], ARC, styles[2]),
+              block(pay or job["eligibility"], [54, 48, 44], ARC, styles[0]),
+              block(job["location"], [42, 38], lambda s: P("Bold", s), styles[1])]
+    def height(f): bb = f.getbbox("Ag"); return bb[3] - bb[1] + 42
+    total = sum(height(f) + 8 for g in groups for _, f, _ in g) + 30 * (len(groups) - 1)
+    y = max(SAFE_TOP + 140, (SAFE_TOP + 110 + SAFE_BOT - total) // 2)
+    for g in groups:
+        for line, f, (box, ink) in g:
+            y += hl_line(layer, line, f, SAFE_L, y, box, ink, 1.0) + 8
+        y += 30
+    return layer
+
+def render(job, idx, stem=None, theme=None, hook=0, opening="classic"):
     HOOK_VARIANT[0] = hook
     ps = PAGE_STYLE.get(job["page"], {})
     STYLE.update({"font": ps.get("font", "archivo"), "radius": ps.get("radius", 44), "cta": ps.get("cta", 'COMMENT "JOB"')})
@@ -230,6 +257,8 @@ def render(job, idx, stem=None, theme=None, hook=0):
     styles = [(acc, INK), (WHITE, INK), (INK, acc)]
     if theme == "paper": styles = [(c1, WHITE), (INK, WHITE), (c1, WHITE)]
     arrow = c1 if theme == "paper" else acc
+    direct = direct_hook(job, styles) if opening == "direct" else None
+    impacts = [T_CARD, T_CTA] if direct else IMPACTS
     stem = stem or f"{job['page'].replace('.', '-')}-reel-{idx}"
     wav = f"{TMP}/{stem}.wav"; music(wav, sum(map(ord, stem)), ps.get("music"))
     out = f"{OUT}/{stem}.mp4"
@@ -249,7 +278,10 @@ def render(job, idx, stem=None, theme=None, hook=0):
         d = ImageDraw.Draw(im)
         header(d, job["page"], name, acc)
         # ---- HOOK: lines slam in on the beat
-        if t < T_CARD + 0.15:
+        if direct and t < T_CARD + 0.15:
+            gone = ease((t - (T_CARD - 0.12)) / 0.2)
+            if gone < 1: im.alpha_composite(direct, (-int(gone * W), 0))
+        elif not direct and t < T_CARD + 0.15:
             gone = ease((t - (T_CARD - 0.12)) / 0.2)
             y = 700
             for i, line in enumerate(hooks):
@@ -295,7 +327,7 @@ def render(job, idx, stem=None, theme=None, hook=0):
         # ---- global beat zoom-pulse + impact shake + flash
         ph = (t % BEAT) / BEAT
         z = 1 + 0.018 * (1 - ease(ph * 2.5))
-        imp = min([abs(t - x) if t >= x else 9 for x in IMPACTS])
+        imp = min([abs(t - x) if t >= x else 9 for x in impacts])
         if imp < 0.18:
             z += 0.035 * (1 - imp / 0.18)
         if z > 1.001:

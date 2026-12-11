@@ -34,6 +34,12 @@ def caption(j, p):
 
 jobs = json.load(open(os.path.join(day_dir, "jobs.json")))
 order = list(PAGES)
+TEST = json.load(open("opening_test.json")) if os.path.exists("opening_test.json") else None
+
+def opening_for(h, pi, n):
+    """A/B test: alternate openings by slot, flipping daily, so each page and time slot gets both."""
+    if not TEST or not TEST["start"] <= date <= TEST["end"] or h not in TEST["pages"]: return "classic"
+    return "direct" if (day_no + pi + n) % 2 == 0 else "classic"
 count, posts = {}, []
 for j in jobs:
     h = j["page"]
@@ -43,11 +49,12 @@ for j in jobs:
     pi = order.index(h)
     theme = PAGES[h].get("style", {}).get("theme") or THEMES[(day_no + pi + n) % len(THEMES)]
     stem = f"{h.replace('.', '-')}-{n}"
-    f = R.render(dict(j), n, stem=stem, theme=theme, hook=day_no + pi * 2 + n)
+    opening = opening_for(h, pi, n)
+    f = R.render(dict(j), n, stem=stem, theme=theme, hook=day_no + pi * 2 + n, opening=opening)
     hh, mm = map(int, SLOTS[n - 1].split(":"))
     h2, m2 = divmod(hh * 60 + mm + 4 * pi, 60)  # per-page stagger, rolls over the hour
     due = f"{date}T{h2:02d}:{m2:02d}:00+05:30"
-    posts.append({"page": h, "channelId": CHANNELS.get(h), "dueAt": due, "theme": theme,
+    posts.append({"page": h, "channelId": CHANNELS.get(h), "dueAt": due, "theme": theme, "opening": opening,
                   "video": RAW + f"{date}/{f}", "text": caption(j, PAGES[h])})
     print(h, n, theme, f, flush=True)
 json.dump(posts, open(os.path.join(day_dir, "posts.json"), "w"), indent=1, ensure_ascii=False)
