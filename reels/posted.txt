@@ -97,3 +97,11 @@
 2026-12-12 | firstjob.alerts | Wabtec | Diploma Trainee | https://jobs.smartrecruiters.com/Wabtec/3743990017330276-diploma-trainee
 2026-12-12 | nonit.fresherjobs | Amazon | Customer Service Associate | https://amazon.jobs/jobs/SF240115725
 2026-12-12 | offcampus.jobs.india | Ingram Micro | Graduate Engineer Trainee | https://talentbridge.cisco.com/job/graduate-engineer-trainee-54987
+2026-12-12 | bpo.fresherjobs | Foundever | Tech Support Voice - Customer Service | https://jobs.foundever.com/job/Hyderabad-Customer-Service-Representative-India-Indi/1031730900/
+2026-12-12 | fresherjobs.daily | Accenture | Customer Service New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01673471_en
+2026-12-12 | offcampus.jobs.india | Accenture | IT Customer Service New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01675975_en
+2026-12-12 | itfresher.jobs | Accenture | Web Developer New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674390_en
+2026-12-12 | nonit.fresherjobs | Accenture | Procure to Pay Ops New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01667753_en
+2026-12-12 | freshers.hiringnow | Concentrix | Customer Service Representative | https://jobs.concentrix.com/job/?id=R1727862
+2026-12-12 | graduatejobs.hub | Bosch | Process Associate | https://jobs.smartrecruiters.com/BoschGroup/744000163855169
+2026-12-12 | engineering.fresherjobs | Hitachi Energy | Management Trainee (Electrical) | https://careers.hitachi.com/management-trainee/job/R0087362
