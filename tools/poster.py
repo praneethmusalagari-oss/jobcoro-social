@@ -1,5 +1,5 @@
 """Poster-style job reel (the format that performs on Instagram job pages):
-one clear, readable screen with every detail, a big 'Comment JOB' box, slow zoom, music bed.
+one clear, readable screen with every detail, a big 'Comment JOB' box, slow zoom, silent audio track (the user adds a trending song in Instagram).
 1080x1920, 7 s. Colours come from the page's theme accent so each page keeps its identity."""
 import os, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -110,16 +110,11 @@ def poster(job, handle, path):
 def render(job, handle, stem, out_dir, tmp="/tmp/reel-tmp"):
     os.makedirs(tmp, exist_ok=True)
     png = os.path.join(tmp, stem + ".png"); poster(job, handle, png)
-    wav = os.path.join(tmp, stem + ".wav")
-    try:
-        import beds; beds.make(wav, handle, sum(map(ord, stem)))
-    except Exception:
-        import render_reels as R; R.music(wav, sum(map(ord, stem)))
     out = os.path.join(out_dir, stem + ".mp4")
     vf = (f"scale=w='trunc(1080*(1+0.04*t/{DUR})/2)*2':h=-2:eval=frame,crop=1080:1920,"
           "fade=t=in:st=0:d=0.25,format=yuv420p")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-t", str(DUR), "-i", png,
-                    "-i", wav, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
+                    "-f", "lavfi", "-t", str(DUR), "-i", "anullsrc=r=44100:cl=stereo", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)
     return os.path.basename(out)
 
