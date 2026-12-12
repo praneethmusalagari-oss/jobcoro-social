@@ -109,3 +109,9 @@
 2026-12-12 | workfromhome.jobs.in | Drivetrain | Business Development Representative | https://jobs.lever.co/drivetrain/01cd2a2f-cc4a-471e-9fc7-b812d503f9bc
 2026-12-12 | itfresher.jobs | Tellius | Associate Software Engineer, Frontend | https://job-boards.greenhouse.io/tellius/jobs/4981197007
 2026-12-12 | bpo.fresherjobs | Accenture | IT Service Management New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674838_en
+2026-12-12 | bpo.fresherjobs | TP | Technical Support Executive | https://www.tp.com/en-in/job-opportunities/india/technical-support-executive/
+2026-12-12 | fresherjobs.daily | TP | Customer Support Executive | https://www.tp.com/en-in/job-opportunities/india/customer-support-executive/
+2026-12-12 | freshers.hiringnow | Foundever | Intl Technical Support Voice Process | https://jobs.foundever.com/job/Chennai-Customer-Service-Representative-India-Chennai-Indi/1183796200/
+2026-12-12 | graduatejobs.hub | TP | Customer Service Associate - Voice | https://www.tp.com/en-us/job-opportunities/india/customer-service-associate-voice/
+2026-12-12 | itfresher.jobs | Sprinto | Associate Technical Account Manager | https://jobs.lever.co/Sprinto/a9ee3743-ad31-4df4-a334-d918a37c619b
+2026-12-12 | workfromhome.jobs.in | Fresh Prints | Inside Sales Intern (US Market) | https://job-boards.greenhouse.io/freshprints/jobs/6130499004
