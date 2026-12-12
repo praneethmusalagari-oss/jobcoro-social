@@ -1,11 +1,83 @@
 [
- {"page":"fresherjobs.daily","company":"Capgemini","role":"Associate Business Advisor","location":"Noida / Bengaluru","eligibility":"Freshers to 3 yrs, good English","last_date":"18 Dec 2026","apply":"https://careers.capgemini.com/job/Noida-Associate-Business-Advisor-Noida-Bangalore-0-3-Years/1462092433/"},
- {"page":"bpo.fresherjobs","company":"Amazon","role":"Customer Service Associate","location":"Noida / Delhi (office)","eligibility":"18+, good English, no experience needed","apply":"https://www.amazon.jobs/en/jobs/SF260123206/customer-service-associate-delhi-india"},
- {"page":"workfromhome.jobs.in","company":"Amazon","role":"Virtual Customer Support Associate","location":"Work from home (Punjab residents)","eligibility":"18+, good English, wired internet","apply":"https://amazon.jobs/jobs/SF240113906"},
- {"page":"itfresher.jobs","company":"Amazon","role":"System Development Engineer","location":"Bengaluru","eligibility":"B.E/B.Tech CS or related, Linux & scripting","apply":"https://www.amazon.jobs/en/jobs/10624106/system-development-engineer"},
- {"page":"graduatejobs.hub","company":"KPMG Global Services","role":"Associate 1 - Tax (HF&PE)","location":"Hyderabad","eligibility":"Entry level, commerce graduates","apply":"https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052670"},
- {"page":"engineering.fresherjobs","company":"AECOM","role":"Assistant Engineer - Highways","location":"Gurugram","eligibility":"Civil engineering graduates, entry level","apply":"https://jobs.smartrecruiters.com/AECOM2/744000166239364-assistant-engineer-highways"},
- {"page":"firstjob.alerts","company":"Wabtec","role":"Diploma Trainee","location":"Mysuru","eligibility":"Diploma holders, freshers","apply":"https://jobs.smartrecruiters.com/Wabtec/3743990017330276-diploma-trainee"},
- {"page":"nonit.fresherjobs","company":"Amazon","role":"Customer Service Associate","location":"Pune (office)","eligibility":"18+, Pune candidates, no experience needed","apply":"https://amazon.jobs/jobs/SF240115725"},
- {"page":"offcampus.jobs.india","company":"Ingram Micro","role":"Graduate Engineer Trainee","location":"Mumbai / Chennai","eligibility":"B.E/B.Tech, 2026 batch only","apply":"https://talentbridge.cisco.com/job/graduate-engineer-trainee-54987"}
+ {
+  "page": "fresherjobs.daily",
+  "company": "Capgemini",
+  "role": "Associate Business Advisor",
+  "location": "Noida / Bengaluru",
+  "eligibility": "Freshers to 3 yrs, good English",
+  "last_date": "18 Dec 2026",
+  "apply": "https://careers.capgemini.com/job/Noida-Associate-Business-Advisor-Noida-Bangalore-0-3-Years/1462092433/"
+ },
+ {
+  "page": "bpo.fresherjobs",
+  "company": "Amazon",
+  "role": "Customer Service Associate",
+  "location": "Noida / Delhi (office)",
+  "eligibility": "18+, good English, no experience needed",
+  "apply": "https://www.amazon.jobs/en/jobs/SF260123206/customer-service-associate-delhi-india"
+ },
+ {
+  "page": "workfromhome.jobs.in",
+  "company": "Amazon",
+  "role": "Virtual Customer Support Associate",
+  "location": "Work from home (Punjab residents)",
+  "eligibility": "18+, good English, wired internet",
+  "apply": "https://amazon.jobs/jobs/SF240113906"
+ },
+ {
+  "page": "itfresher.jobs",
+  "company": "Amazon",
+  "role": "System Development Engineer",
+  "location": "Bengaluru",
+  "eligibility": "B.E/B.Tech CS or related, Linux & scripting",
+  "apply": "https://www.amazon.jobs/en/jobs/10624106/system-development-engineer"
+ },
+ {
+  "page": "graduatejobs.hub",
+  "company": "KPMG Global Services",
+  "role": "Associate 1 - Tax (HF&PE)",
+  "location": "Hyderabad",
+  "eligibility": "Entry level, commerce graduates",
+  "apply": "https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052670"
+ },
+ {
+  "page": "engineering.fresherjobs",
+  "company": "AECOM",
+  "role": "Assistant Engineer - Highways",
+  "location": "Gurugram",
+  "eligibility": "Civil engineering graduates, entry level",
+  "apply": "https://jobs.smartrecruiters.com/AECOM2/744000166239364-assistant-engineer-highways"
+ },
+ {
+  "page": "firstjob.alerts",
+  "company": "Wabtec",
+  "role": "Diploma Trainee",
+  "location": "Mysuru",
+  "eligibility": "Diploma holders, freshers",
+  "apply": "https://jobs.smartrecruiters.com/Wabtec/3743990017330276-diploma-trainee"
+ },
+ {
+  "page": "nonit.fresherjobs",
+  "company": "Amazon",
+  "role": "Customer Service Associate",
+  "location": "Pune (office)",
+  "eligibility": "18+, Pune candidates, no experience needed",
+  "apply": "https://amazon.jobs/jobs/SF240115725"
+ },
+ {
+  "page": "offcampus.jobs.india",
+  "company": "Ingram Micro",
+  "role": "Graduate Engineer Trainee",
+  "location": "Mumbai / Chennai",
+  "eligibility": "B.E/B.Tech, 2026 batch only",
+  "apply": "https://talentbridge.cisco.com/job/graduate-engineer-trainee-54987"
+ },
+ {
+  "page": "freshers.hiringnow",
+  "company": "Amazon",
+  "role": "Software Dev Engineer I (2025/26 grads)",
+  "location": "Bengaluru / Hyderabad",
+  "eligibility": "B.E/B.Tech CS or related, 2025/2026 batch",
+  "apply": "https://www.amazon.jobs/en/jobs/10623018/software-dev-engineer-i-amazon-university-talent-acquisition"
+ }
 ]
