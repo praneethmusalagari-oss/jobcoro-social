@@ -107,3 +107,5 @@
 2026-12-12 | engineering.fresherjobs | Hitachi Energy | Management Trainee (Electrical) | https://careers.hitachi.com/management-trainee/job/R0087362
 2026-12-12 | bpo.fresherjobs | TP | Customer Service Associate - Chat | https://www.tp.com/job-opportunities/india/customer-service-associate-chat/
 2026-12-12 | workfromhome.jobs.in | Drivetrain | Business Development Representative | https://jobs.lever.co/drivetrain/01cd2a2f-cc4a-471e-9fc7-b812d503f9bc
+2026-12-12 | itfresher.jobs | Tellius | Associate Software Engineer, Frontend | https://job-boards.greenhouse.io/tellius/jobs/4981197007
+2026-12-12 | bpo.fresherjobs | Accenture | IT Service Management New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674838_en
