@@ -28,14 +28,14 @@ def nice(d):
     return dt.strftime("%d %b %Y")
 
 CSS = """*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-background:#f4f4f7;color:#111827}header{padding:28px 20px 22px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
-h1{margin:0 0 4px;font-size:24px}header p{margin:0;opacity:.9;font-size:14px}main{padding:16px;max-width:640px;margin:auto}
-.day{font-size:13px;font-weight:700;color:#6b7280;margin:18px 4px 8px;text-transform:uppercase;letter-spacing:.04em}
-.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.co{font-size:20px;font-weight:800}.role{color:var(--c1);font-weight:700;margin:2px 0 10px}
-.row{font-size:14px;margin:4px 0;color:#374151}.btn{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:12px;
-background:var(--c1);color:#fff;text-decoration:none;font-weight:700}.note{font-size:12px;color:#6b7280;text-align:center;margin:20px 8px 40px;line-height:1.5}
-.badge{display:inline-block;background:#fde68a;color:#92400e;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;margin-bottom:8px}"""
+background:#f4f4f7;color:#111827}header{padding:36px 22px 30px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+h1{margin:0 0 6px;font-size:32px}header p{margin:0;opacity:.95;font-size:18px}main{padding:16px;max-width:640px;margin:auto}
+.day{font-size:16px;font-weight:700;color:#6b7280;margin:18px 4px 8px;text-transform:uppercase;letter-spacing:.04em}
+.card{background:#fff;border-radius:22px;padding:24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.co{font-size:28px;font-weight:800}.role{color:var(--c1);font-weight:800;font-size:22px;margin:4px 0 14px}
+.row{font-size:19px;margin:8px 0;color:#374151}.btn{display:block;text-align:center;margin-top:18px;padding:20px;border-radius:16px;font-size:21px;
+background:var(--c1);color:#fff;text-decoration:none;font-weight:700}.note{font-size:16px;color:#6b7280;text-align:center;margin:20px 8px 40px;line-height:1.5}
+.badge{display:inline-block;background:#fde68a;color:#92400e;font-size:14px;font-weight:800;padding:3px 8px;border-radius:99px;margin-bottom:8px}"""
 
 for h, p in PAGES.items():
     c1 = "rgb(%d,%d,%d)" % tuple(p["color1"]); c2 = "rgb(%d,%d,%d)" % tuple(p["color2"])
