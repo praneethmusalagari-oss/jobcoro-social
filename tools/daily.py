@@ -17,6 +17,7 @@ os.environ["REELS_DIR"] = day_dir      # render_reels (imported by premium) read
 os.environ["TMP_DIR"] = "/tmp/reel-tmp"
 import premium
 import swipe
+import poster
 
 PAGES = json.load(open("pages.json"))
 CHANNELS = json.load(open("channels.json"))
@@ -52,7 +53,7 @@ for j in jobs:
     pi = order.index(h)
     theme = premium.THEMES.get(h, premium.THEMES["offcampus.jobs.india"])["name"]
     stem = f"{h.replace('.', '-')}-{n}"
-    f = premium.render(dict(j), h, PAGES[h], stem, day_dir)
+    f = poster.render(dict(j), h, stem, day_dir)   # poster format: readable in 2 seconds
     by_page.setdefault(h, []).append(j)
     posts.append({"page": h, "type": "reel", "channelId": CHANNELS.get(h), "dueAt": due_at(SLOTS[n - 1], pi), "theme": theme,
                   "video": RAW + f"{date}/{f}", "text": caption(j, PAGES[h])})

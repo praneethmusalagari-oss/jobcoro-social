@@ -6,6 +6,12 @@ Goal: every day, per connected Instagram page, 6 DIFFERENT openings: 3 as reels 
 Buffer organization: "My organization" (id 6b16fac4cb5b13b5549c511f), timezone Asia/Kolkata.
 Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/pages.json.
 
+## Format (changed 12 Dec 2026)
+Reels are poster-style (tools/poster.py): one readable screen with company, role, eligibility, location,
+salary/last date and a big 'Comment JOB' box. Prefer MASS jobs first: walk-ins, BPO/customer support,
+'any graduate', big vacancy counts, salary shown. Quality over count: a page may get fewer posts than the target
+when there are not enough verified-open jobs. Never post a job whose page says closed, filled or expired.
+
 ## Steps
 
 1. Attach and clone this repo with push access (add_repo praneethmusalagari-oss/jobcoro-social,
