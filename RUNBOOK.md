@@ -6,6 +6,14 @@ Goal: every day, per connected Instagram page, 6 DIFFERENT openings: 3 as reels 
 Buffer organization: "My organization" (id 6b16fac4cb5b13b5549c511f), timezone Asia/Kolkata.
 Page -> Buffer channel ids: tools/channels.json. Page styles/categories: tools/pages.json.
 
+## Hand-posting batches (from 13 Dec 2026) - THIS IS THE CURRENT DAILY FLOW
+4 runs a day (~07:15, 11:15, 15:15, 19:15 IST). Batch N = 1,2,3,4 by IST hour (before 10 = 1, before 14 = 2,
+before 18 = 3, else 4). Each run: 1 new verified job per page in tools/channels.json (up to 10), never a job already in
+reels/posted.txt (so all 4 batches of a day are different jobs). Write reels/DATE/jobs-bN.json, run
+`python3 tools/batch.py DATE N`, append to posted.txt, commit + push, then send each reel to the user:
+SendUserFile(video, display attach, status proactive) and right after it SendUserMessage with the page name and the
+caption in a code block. Nothing is scheduled in Buffer. If reels/DATE/batch-N.json already exists, stop.
+
 ## Format (changed 12 Dec 2026)
 Reels are poster-style (tools/poster.py): one readable screen with company, role, eligibility, location,
 salary/last date and a big 'Comment JOB' box. Prefer MASS jobs first: walk-ins, BPO/customer support,
