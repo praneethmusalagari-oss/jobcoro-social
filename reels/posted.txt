@@ -105,3 +105,5 @@
 2026-12-12 | freshers.hiringnow | Concentrix | Customer Service Representative | https://jobs.concentrix.com/job/?id=R1727862
 2026-12-12 | graduatejobs.hub | Bosch | Process Associate | https://jobs.smartrecruiters.com/BoschGroup/744000163855169
 2026-12-12 | engineering.fresherjobs | Hitachi Energy | Management Trainee (Electrical) | https://careers.hitachi.com/management-trainee/job/R0087362
+2026-12-12 | bpo.fresherjobs | TP | Customer Service Associate - Chat | https://www.tp.com/job-opportunities/india/customer-service-associate-chat/
+2026-12-12 | workfromhome.jobs.in | Drivetrain | Business Development Representative | https://jobs.lever.co/drivetrain/01cd2a2f-cc4a-471e-9fc7-b812d503f9bc
