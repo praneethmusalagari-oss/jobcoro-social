@@ -118,3 +118,10 @@
 2026-12-13 | graduatejobs.hub | Deloitte | Services Associate - Compliance | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail?jobId=351107
 2026-12-13 | nonit.fresherjobs | Deloitte | Services Support Associate I - Accounts Payable | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH-FY27-Enabling-Areas-GFS-PTP-Associate-Analyst-Services-Support-Associate-I/351727
 2026-12-13 | itfresher.jobs | Distro | Associate Software Engineer | https://jobs.lever.co/distro/2e19dfdd-4a22-4550-a099-af035bc56b9d
+2026-12-13 | bpo.fresherjobs | Accenture | Customer Service New Associate - Voice | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01676110_en
+2026-12-13 | fresherjobs.daily | Accenture | Customer Service New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01673069_en
+2026-12-13 | nonit.fresherjobs | Accenture | Order to Cash Ops New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01673362_en
+2026-12-13 | graduatejobs.hub | Accenture | Procurement Practice New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01676591_en
+2026-12-13 | freshers.hiringnow | Accenture | Customer Contact Comms New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01666934_en
+2026-12-13 | offcampus.jobs.india | Amazon | Seller Support Associate | https://amazon.jobs/jobs/2856294
+2026-12-13 | itfresher.jobs | Amazon | Cloud Support Associate (AWS) | https://www.amazon.jobs/en/jobs/2831892/cloud-support-associate
