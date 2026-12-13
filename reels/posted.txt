@@ -115,3 +115,6 @@
 2026-12-12 | graduatejobs.hub | TP | Customer Service Associate - Voice | https://www.tp.com/en-us/job-opportunities/india/customer-service-associate-voice/
 2026-12-12 | itfresher.jobs | Sprinto | Associate Technical Account Manager | https://jobs.lever.co/Sprinto/a9ee3743-ad31-4df4-a334-d918a37c619b
 2026-12-12 | workfromhome.jobs.in | Fresh Prints | Inside Sales Intern (US Market) | https://job-boards.greenhouse.io/freshprints/jobs/6130499004
+2026-12-13 | graduatejobs.hub | Deloitte | Services Associate - Compliance | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail?jobId=351107
+2026-12-13 | nonit.fresherjobs | Deloitte | Services Support Associate I - Accounts Payable | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH-FY27-Enabling-Areas-GFS-PTP-Associate-Analyst-Services-Support-Associate-I/351727
+2026-12-13 | itfresher.jobs | Distro | Associate Software Engineer | https://jobs.lever.co/distro/2e19dfdd-4a22-4550-a099-af035bc56b9d
