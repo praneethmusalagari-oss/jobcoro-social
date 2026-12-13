@@ -125,3 +125,7 @@
 2026-12-13 | freshers.hiringnow | Accenture | Customer Contact Comms New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01666934_en
 2026-12-13 | offcampus.jobs.india | Amazon | Seller Support Associate | https://amazon.jobs/jobs/2856294
 2026-12-13 | itfresher.jobs | Amazon | Cloud Support Associate (AWS) | https://www.amazon.jobs/en/jobs/2831892/cloud-support-associate
+2026-12-13 | bpo.fresherjobs | Concentrix | Customer Service Representative | https://jobs.concentrix.com/job/?id=R1727859
+2026-12-13 | fresherjobs.daily | Amazon | CXQO Associate | https://amazon.jobs/jobs/2857570
+2026-12-13 | graduatejobs.hub | Deloitte | Associate Analyst - Shared Services (Finance) | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH26-EA-GPS-SSC-Associate-Analyst-Analyst/328660
+2026-12-13 | freshers.hiringnow | Concentrix | Representative, Operations | https://jobs.concentrix.com/job/tp-na-13672830
