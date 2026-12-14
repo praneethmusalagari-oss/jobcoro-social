@@ -132,3 +132,10 @@
 2026-12-13 | bpo.fresherjobs | Amazon | Customer Service Associate | https://www.amazon.jobs/en/jobs/SF260123206/customer-service-associate-delhi-india
 2026-12-13 | graduatejobs.hub | Accenture | Business Advisory New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01671413_en
 2026-12-13 | nonit.fresherjobs | Accenture | Banking Ops New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01677129_en
+2026-12-14 | bpo.fresherjobs | Deloitte | Services Support Associate II - Contact Center | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH27-CoRe-Global-Contact-Center-ITSD-Tech-Analyst-Hyderabad/352078
+2026-12-14 | fresherjobs.daily | Accenture | Customer Contact Comms Associate - Voice | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01677276_en
+2026-12-14 | freshers.hiringnow | Accenture | Customer Contact Comms Associate - Voice | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01664459_en
+2026-12-14 | graduatejobs.hub | Accenture | Customer Contact Comms Associate - Voice | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01670990_en
+2026-12-14 | offcampus.jobs.india | Concentrix | Customer Support Advisor - Voice | https://www.concentrixcareers.com/job-detail/customer-support-advisors-pune-voice-process
+2026-12-14 | engineering.fresherjobs | Siemens | Graduate Trainee Engineer (Rail Signalling) | https://jobs.siemens.com/es_ES/externaljobs/JobDetail/491350
+2026-12-14 | nonit.fresherjobs | Indicia (Konica Minolta) | Accounts & Financial Ops Executive | https://careers.indicia.konicaminolta.com/jobs/5417672-accounts-financial-operations-executive-freshers
