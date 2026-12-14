@@ -139,3 +139,7 @@
 2026-12-14 | offcampus.jobs.india | Concentrix | Customer Support Advisor - Voice | https://www.concentrixcareers.com/job-detail/customer-support-advisors-pune-voice-process
 2026-12-14 | engineering.fresherjobs | Siemens | Graduate Trainee Engineer (Rail Signalling) | https://jobs.siemens.com/es_ES/externaljobs/JobDetail/491350
 2026-12-14 | nonit.fresherjobs | Indicia (Konica Minolta) | Accounts & Financial Ops Executive | https://careers.indicia.konicaminolta.com/jobs/5417672-accounts-financial-operations-executive-freshers
+2026-12-14 | bpo.fresherjobs | Accenture | Claims Management New Associate | https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01676232_en
+2026-12-14 | nonit.fresherjobs | Deloitte | Associate Analyst - Talent Services (HR) | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH26-MFAU-Support-Talent-Services-Associate-Analyst/324777
+2026-12-14 | graduatejobs.hub | Deloitte | Associate Analyst - Real Estate Portfolio | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH27-EOX-Real-Estate-Services-Office-Portfolio-Strategy-and-Management-Associate-Analyst-Hyderabad/351858
+2026-12-14 | itfresher.jobs | Deloitte | Associate Analyst - UX & Dev (Web/Digital) | https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH26-MF-UK-Associate-Analyst-Analyst-UX-Dev-Web-Digital-Platforms-Hyderabad/323850
